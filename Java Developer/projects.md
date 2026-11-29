@@ -197,7 +197,7 @@ option with a reason, and you are honest about what remains.
 
 | Direction | What to learn | Why it pays |
 | --- | --- | --- |
-| **Spring Boot** | The [`spring-boot-developer-path`](../spring-boot-developer-path) | The most common Java job |
+| **Spring Boot** | The [`Spring Boot Developer`](../Spring%20Boot%20Developer) | The most common Java job |
 | **Kotlin** | Coroutines, null safety, multiplatform | Faster to write, interop is total |
 | **Reactive** | Project Reactor, `Flow` | The answer when virtual threads do not fit |
 | **Performance** | JFR, async-profiler, off-heap, FFM | Scarce, measurable, senior |

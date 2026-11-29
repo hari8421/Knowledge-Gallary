@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:10:02.858177+00:00",
+  "generated_at": "2026-11-29T10:27:43.091493+00:00",
   "tracks": [
     {
       "id": "ai",
@@ -8,7 +8,7 @@
       "accent": "teal",
       "icon": "brain",
       "duration": "3–4 weeks",
-      "directory": "ai-developer-path",
+      "directory": "AI Developer",
       "module_count": 6,
       "total_hours": 86,
       "modules": [
@@ -26,7 +26,7 @@
             "career",
             "roadmap"
           ],
-          "word_count": 1172,
+          "word_count": 1173,
           "headings": [
             "The one mental model that makes the rest obvious",
             "What actually separates a \"prompt guy\" from an AI developer",
@@ -182,7 +182,7 @@
       "accent": "lime",
       "icon": "leaf",
       "duration": "5 weeks",
-      "directory": "spring-boot-developer-path",
+      "directory": "Spring Boot Developer",
       "module_count": 7,
       "total_hours": 101,
       "modules": [
@@ -388,7 +388,7 @@
       "accent": "amber",
       "icon": "award",
       "duration": "6 weeks",
-      "directory": "claude-certification-path",
+      "directory": "Claude Certification",
       "module_count": 8,
       "total_hours": 112,
       "modules": [
@@ -626,7 +626,7 @@
       "accent": "rose",
       "icon": "layers",
       "duration": "6 weeks",
-      "directory": "system-design-path",
+      "directory": "System Design",
       "module_count": 7,
       "total_hours": 94,
       "modules": [
@@ -858,7 +858,7 @@
       "accent": "sky",
       "icon": "coffee",
       "duration": "7 weeks",
-      "directory": "java-developer-path",
+      "directory": "Java Developer",
       "module_count": 9,
       "total_hours": 132,
       "modules": [
@@ -880,7 +880,7 @@
             "testing",
             "jvm"
           ],
-          "word_count": 1632,
+          "word_count": 1634,
           "headings": [
             "The version landscape (September 2026)",
             "Where the modern features came from",
@@ -1109,7 +1109,7 @@
             "jvm",
             "concurrency"
           ],
-          "word_count": 1507,
+          "word_count": 1509,
           "headings": [
             "Project 1 — `task-tracker-cli` (Week 1–2)",
             "Project 2 — `log-analyzer` (Week 2 + 4)",
@@ -1132,7 +1132,7 @@
       "accent": "violet",
       "icon": "sliders",
       "duration": "3–4 weeks",
-      "directory": "model-fine-tuning-path",
+      "directory": "Fine-Tuning",
       "module_count": 6,
       "total_hours": 68,
       "modules": [
@@ -1309,7 +1309,7 @@
       "accent": "orange",
       "icon": "cube",
       "duration": "3–4 weeks",
-      "directory": "training-from-scratch-path",
+      "directory": "Train From Scratch",
       "module_count": 6,
       "total_hours": 70,
       "modules": [
@@ -1483,7 +1483,7 @@
       "accent": "cyan",
       "icon": "search",
       "duration": "3–4 weeks",
-      "directory": "retrieval-augmented-generation-path",
+      "directory": "RAG Engineering",
       "module_count": 6,
       "total_hours": 66,
       "modules": [
@@ -1657,7 +1657,7 @@
       "accent": "emerald",
       "icon": "chef-hat",
       "duration": "cook anytime",
-      "directory": "recipe-book-path",
+      "directory": "Everyday Recipe Book",
       "module_count": 37,
       "total_hours": 42,
       "modules": [

@@ -140,7 +140,7 @@ larger model at the end of each week and note the delta.
 
 - The left rail is your curriculum. Progress is stored in your browser.
 - Every module ends with a **Lab**, a **Deliverable**, and a **Self-check**.
-- Markdown files live in this folder (`ai-developer-path/`) — they are the source of truth.
+- Markdown files live in this folder (`AI Developer/`) — they are the source of truth.
   Edit them directly and the site updates; that is also your offline copy.
 
 ---

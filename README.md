@@ -4,15 +4,15 @@ Nine complete, project-first collections — eight developer paths and one pantr
 
 | Folder | What it is |
 | --- | --- |
-| [`ai-developer-path/`](./ai-developer-path) | **AI Developer** — 4 weeks. From working software developer to shipping AI products. |
-| [`java-developer-path/`](./java-developer-path) | **Java Developer** — 7 weeks. Language core, concurrency, toolchain, and the JVM, up to Java 27. |
-| [`spring-boot-developer-path/`](./spring-boot-developer-path) | **Java Spring Boot Developer** — 5 weeks. From modern Java to a containerised, secured, tested service. |
-| [`claude-certification-path/`](./claude-certification-path) | **Claude Certification** — 6 weeks. Preparation for Anthropic's four Claude exams, built around the Developer track. |
-| [`system-design-path/`](./system-design-path) | **System Design** — 6 weeks. From "it works" to "it survives 100x, a region failure, and a cost review". |
-| [`model-fine-tuning-path/`](./model-fine-tuning-path) | **Fine-Tuning** — 3–4 weeks. Turn a downloaded model into your own: datasets, LoRA/QLoRA, first training run, honest evaluation, GGUF in LM Studio. |
-| [`training-from-scratch-path/`](./training-from-scratch-path) | **Train From Scratch** — 3–4 weeks. Build a transformer with your own hands: tokenizer, attention, training loop, SFT. |
-| [`retrieval-augmented-generation-path/`](./retrieval-augmented-generation-path) | **RAG Engineering** — 3–4 weeks. Make a model answer from your own documents, with citations, hybrid retrieval, and a measured eval suite. |
-| [`recipe-book-path/`](./recipe-book-path) | **Everyday Recipe Book** — cook anytime. 37 collections and 200+ Indian and world dishes built from pantry staples, with substitutions, doneness cues and cook-alongs. |
+| [`AI Developer/`](./AI%20Developer) | **AI Developer** — 4 weeks. From working software developer to shipping AI products. |
+| [`Java Developer/`](./Java%20Developer) | **Java Developer** — 7 weeks. Language core, concurrency, toolchain, and the JVM, up to Java 27. |
+| [`Spring Boot Developer/`](./Spring%20Boot%20Developer) | **Java Spring Boot Developer** — 5 weeks. From modern Java to a containerised, secured, tested service. |
+| [`Claude Certification/`](./Claude%20Certification) | **Claude Certification** — 6 weeks. Preparation for Anthropic's four Claude exams, built around the Developer track. |
+| [`System Design/`](./System%20Design) | **System Design** — 6 weeks. From "it works" to "it survives 100x, a region failure, and a cost review". |
+| [`Fine-Tuning/`](./Fine-Tuning) | **Fine-Tuning** — 3–4 weeks. Turn a downloaded model into your own: datasets, LoRA/QLoRA, first training run, honest evaluation, GGUF in LM Studio. |
+| [`Train From Scratch/`](./Train%20From%20Scratch) | **Train From Scratch** — 3–4 weeks. Build a transformer with your own hands: tokenizer, attention, training loop, SFT. |
+| [`RAG Engineering/`](./RAG%20Engineering) | **RAG Engineering** — 3–4 weeks. Make a model answer from your own documents, with citations, hybrid retrieval, and a measured eval suite. |
+| [`Everyday Recipe Book/`](./Everyday%20Recipe%20Book) | **Everyday Recipe Book** — cook anytime. 37 collections and 200+ Indian and world dishes built from pantry staples, with substitutions, doneness cues and cook-alongs. |
 
 163,000+ words across 92 modules, 414 runnable code blocks, and a **practical section in
 every single module**: a hands-on lab, a set of debugging drills, a deliverable to push to
@@ -39,15 +39,15 @@ so the initial bundle stays around 104 kB gzipped.
 ## Layout
 
 ```
-ai-developer-path/            # markdown — AI Developer path
-java-developer-path/          # markdown — Java Developer path
-spring-boot-developer-path/   # markdown — Spring Boot path
-claude-certification-path/    # markdown — Claude certification path
-system-design-path/           # markdown — System Design path
-model-fine-tuning-path/                # markdown — fine-tuning an existing model
-retrieval-augmented-generation-path/   # markdown — RAG engineering
-training-from-scratch-path/            # markdown — training a model from scratch
-recipe-book-path/                      # markdown — Indian and world pantry recipes
+AI Developer/              # markdown — AI Developer path
+Java Developer/            # markdown — Java Developer path
+Spring Boot Developer/     # markdown — Spring Boot path
+Claude Certification/      # markdown — Claude certification path
+System Design/             # markdown — System Design path
+Fine-Tuning/               # markdown — fine-tuning an existing model
+RAG Engineering/           # markdown — RAG engineering
+Train From Scratch/        # markdown — training a model from scratch
+Everyday Recipe Book/      # markdown — Indian and world pantry recipes
 api/
   main.py                     # FastAPI: parses the markdown, serves tracks/modules/search
   export_content.py           # regenerates the bundled JSON snapshots

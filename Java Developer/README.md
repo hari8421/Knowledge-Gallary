@@ -16,7 +16,7 @@ Java-8 relic, and not a framework tour. This is the **language** path.
 
 > **How this relates to the Spring Boot track.** They are companions, not duplicates.
 > This track teaches the language, the runtime and the toolchain. The
-> [`spring-boot-developer-path`](../spring-boot-developer-path) teaches the framework on
+> [`Spring Boot Developer`](../Spring%20Boot%20Developer) teaches the framework on
 > top of them. If you are going to Spring, do this track first — you will understand every
 > annotation, every lambda the framework hands you, and every stack trace far better.
 

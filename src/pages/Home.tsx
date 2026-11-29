@@ -245,7 +245,7 @@ export default function Home({ completed, total }: { completed: number; total: n
           <div className="surface overflow-hidden p-6 font-mono text-[12px] leading-relaxed">
             {tracks.map((track, index) => (
               <div key={track.id} className={index > 0 ? 'mt-4' : ''}>
-                <p className="text-slate-600">$ cd {track.directory}</p>
+                <p className="text-slate-600">{`$ cd "${track.directory}"`}</p>
                 <p className="text-slate-600">$ ls</p>
                 <ul className="mt-1 space-y-1">
                   {track.modules.map((module) => (

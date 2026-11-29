@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TRACKS: dict[str, dict[str, str]] = {
     "ai": {
         "title": "AI Developer",
-        "directory": "ai-developer-path",
+        "directory": "AI Developer",
         "tagline": "From working software developer to AI developer in 3–4 weeks",
         "accent": "teal",
         "icon": "brain",
@@ -38,7 +38,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "spring": {
         "title": "Java Spring Boot Developer",
-        "directory": "spring-boot-developer-path",
+        "directory": "Spring Boot Developer",
         "tagline": "Zero to production-grade Spring Boot, one week at a time",
         "accent": "lime",
         "icon": "leaf",
@@ -46,7 +46,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "claude": {
         "title": "Claude Certification",
-        "directory": "claude-certification-path",
+        "directory": "Claude Certification",
         "tagline": "Pass Anthropic's Claude exams with project-first preparation",
         "accent": "amber",
         "icon": "award",
@@ -54,7 +54,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "system": {
         "title": "System Design",
-        "directory": "system-design-path",
+        "directory": "System Design",
         "tagline": "From 'it works' to 'it survives 100x, a region failure, and a cost review'",
         "accent": "rose",
         "icon": "layers",
@@ -62,7 +62,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "java": {
         "title": "Java Developer",
-        "directory": "java-developer-path",
+        "directory": "Java Developer",
         "tagline": "Modern Java end to end — language core, concurrency, toolchain, and the JVM",
         "accent": "sky",
         "icon": "coffee",
@@ -70,7 +70,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "finetune": {
         "title": "Fine-Tuning",
-        "directory": "model-fine-tuning-path",
+        "directory": "Fine-Tuning",
         "tagline": "Turn a downloaded model into your own with LoRA, honest evals, and a shipped GGUF",
         "accent": "violet",
         "icon": "sliders",
@@ -78,7 +78,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "scratch": {
         "title": "Train From Scratch",
-        "directory": "training-from-scratch-path",
+        "directory": "Train From Scratch",
         "tagline": "Build a transformer with your own hands: tokenizer, attention, training loop, SFT",
         "accent": "orange",
         "icon": "cube",
@@ -86,7 +86,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "rag": {
         "title": "RAG Engineering",
-        "directory": "retrieval-augmented-generation-path",
+        "directory": "RAG Engineering",
         "tagline": "Make a model answer from your own documents — with citations and measured recall",
         "accent": "cyan",
         "icon": "search",
@@ -94,7 +94,7 @@ TRACKS: dict[str, dict[str, str]] = {
     },
     "recipes": {
         "title": "Everyday Recipe Book",
-        "directory": "recipe-book-path",
+        "directory": "Everyday Recipe Book",
         "tagline": "Simple Indian and world dishes made from what is already in your kitchen",
         "accent": "emerald",
         "icon": "chef-hat",
