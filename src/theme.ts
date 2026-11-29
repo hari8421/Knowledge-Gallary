@@ -27,6 +27,15 @@ export const ACCENTS: Record<string, Accent> = {
     gradient: 'from-lime-400/20 via-lime-400/5 to-transparent',
     bar: 'bg-lime-400',
   },
+  database: {
+    text: 'text-indigo-300',
+    softBg: 'bg-indigo-400/10',
+    border: 'border-indigo-400/30',
+    ring: 'focus-visible:ring-indigo-300/60',
+    badge: 'border-indigo-400/30 bg-indigo-400/10 text-indigo-200',
+    gradient: 'from-indigo-400/20 via-indigo-400/5 to-transparent',
+    bar: 'bg-indigo-400',
+  },
   claude: {
     text: 'text-amber-300',
     softBg: 'bg-amber-400/10',
@@ -96,6 +105,7 @@ export const ACCENTS: Record<string, Accent> = {
 export const ctaGradient: Record<string, string> = {
   ai: 'from-teal-300 to-teal-500',
   spring: 'from-lime-300 to-lime-500',
+  database: 'from-indigo-300 to-indigo-500',
   claude: 'from-amber-300 to-amber-500',
   system: 'from-rose-300 to-rose-500',
   java: 'from-sky-300 to-sky-500',
@@ -109,6 +119,7 @@ export const ctaGradient: Record<string, string> = {
 export const trackDot: Record<string, string> = {
   ai: 'text-teal-400',
   spring: 'text-lime-400',
+  database: 'text-indigo-400',
   claude: 'text-amber-400',
   system: 'text-rose-400',
   java: 'text-sky-400',
@@ -123,6 +134,7 @@ export const accentFor = (track: string): Accent => ACCENTS[track] ?? ACCENTS.ai
 export const TRACK_LABELS: Record<string, string> = {
   ai: 'AI Developer',
   spring: 'Spring Boot Developer',
+  database: 'Database & SQL',
   claude: 'Claude Certification',
   system: 'System Design',
   java: 'Java Developer',

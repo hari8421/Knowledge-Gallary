@@ -18,7 +18,7 @@ export default function Home({ completed, total }: { completed: number; total: n
         <div className="grid-lines absolute inset-0 opacity-70" />
         <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate-500">
-            Nine collections · project-first · practice in every section
+            Ten collections · project-first · practice in every section
           </p>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl">
@@ -38,9 +38,13 @@ export default function Home({ completed, total }: { completed: number; total: n
             <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">
               Claude
             </span>{' '}
-            specialist, or a{' '}
+            specialist, a{' '}
             <span className="bg-gradient-to-r from-rose-300 to-rose-500 bg-clip-text text-transparent">
               system designer
+            </span>
+            , a{' '}
+            <span className="bg-gradient-to-r from-indigo-300 to-indigo-500 bg-clip-text text-transparent">
+              database engineer
             </span>
             , or{' '}
             <span className="bg-gradient-to-r from-emerald-300 to-emerald-500 bg-clip-text text-transparent">
@@ -49,8 +53,8 @@ export default function Home({ completed, total }: { completed: number; total: n
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-            Not a link list. Nine opinionated collections — week-by-week developer curricula and
-            a pantry-first recipe book — where every module ends in a{' '}
+            Not a link list. Ten opinionated collections — week-by-week developer curricula, a
+            data path, and a pantry-first recipe book — where every module ends in a{' '}
             <span className="text-slate-200">lab</span> or a{' '}
             <span className="text-slate-200">cook-along</span>, a{' '}
             <span className="text-slate-200">deliverable</span>, and a{' '}
@@ -97,7 +101,7 @@ export default function Home({ completed, total }: { completed: number; total: n
         </h2>
         <p className="mt-2 max-w-2xl text-slate-400">
           Each track is a complete, ordered curriculum with a project ladder — portfolio work
-          for the developer paths, cook-alongs for the recipe book.
+          for the technical paths, cook-alongs for the recipe book.
         </p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">

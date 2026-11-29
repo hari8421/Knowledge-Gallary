@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:27:43.091493+00:00",
+  "generated_at": "2026-11-29T10:39:43.862612+00:00",
   "tracks": [
     {
       "id": "ai",
@@ -181,10 +181,10 @@
       "tagline": "Zero to production-grade Spring Boot, one week at a time",
       "accent": "lime",
       "icon": "leaf",
-      "duration": "5 weeks",
+      "duration": "6 weeks",
       "directory": "Spring Boot Developer",
-      "module_count": 7,
-      "total_hours": 101,
+      "module_count": 8,
+      "total_hours": 109,
       "modules": [
         {
           "track": "spring",
@@ -194,7 +194,7 @@
           "order": 0,
           "type": "overview",
           "hours": 2,
-          "summary": "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, then production engineering.",
+          "summary": "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, and current interview questions.",
           "tags": [
             "java",
             "spring-boot",
@@ -202,10 +202,10 @@
             "roadmap",
             "career"
           ],
-          "word_count": 1033,
+          "word_count": 1116,
           "headings": [
             "The version matrix (get this right on day one)",
-            "The 5-week map",
+            "The 6-week map",
             "Project ladder",
             "Environment setup (first hour)",
             "Learning rhythm",
@@ -377,6 +377,286 @@
             "Portfolio polish (1 h, do not skip)",
             "The interview script you are building toward",
             "After the path: where to go next"
+          ]
+        },
+        {
+          "track": "spring",
+          "slug": "week-6-interview-questions-and-answers",
+          "title": "Week 6 — Interview Questions & Answers",
+          "week": 6,
+          "order": 7,
+          "type": "module",
+          "hours": 8,
+          "summary": "Current Spring Boot interview questions with answer patterns: auto-configuration, proxies, transactions, JPA performance, security, tests, observability, messaging, and production failure scenarios.",
+          "tags": [
+            "interview",
+            "spring-boot",
+            "auto-configuration",
+            "transactions",
+            "jpa",
+            "security",
+            "observability",
+            "microservices",
+            "scenarios"
+          ],
+          "word_count": 4782,
+          "headings": [
+            "How this list was assembled (29 Nov 2026)",
+            "1. How to answer in a senior interview",
+            "2. Core Spring Boot and application model",
+            "3. Transactions, JPA, and data correctness",
+            "4. Modern Boot, testing, and security",
+            "5. Observability, operations, and production resilience",
+            "6. Sources used for this revision (checked 29 Nov 2026)",
+            "7. Practical section — mock interview lab",
+            "8. Cheat sheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "title": "Database & SQL",
+      "tagline": "From correct queries to fast, safe data systems — indexes, transactions, MVCC, and schema design",
+      "accent": "indigo",
+      "icon": "database",
+      "duration": "6 weeks",
+      "directory": "Database & SQL",
+      "module_count": 8,
+      "total_hours": 110,
+      "modules": [
+        {
+          "track": "database",
+          "slug": "README",
+          "title": "Database & SQL — Start Here",
+          "week": 0,
+          "order": 0,
+          "type": "overview",
+          "hours": 2,
+          "summary": "A 6-week path from correct SQL to safe, fast data systems: query craft, window functions, indexes, transactions, schema design, and distributed data.",
+          "tags": [
+            "database",
+            "sql",
+            "postgres",
+            "indexes",
+            "transactions",
+            "schema-design",
+            "interview"
+          ],
+          "word_count": 965,
+          "headings": [
+            "The version landscape (November 2026)",
+            "The 6-week map",
+            "How to answer database interview questions",
+            "Working rhythm",
+            "Sources used for this revision (checked 29 Nov 2026)",
+            "How to use this platform"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-1-relational-model-and-query-basics",
+          "title": "Week 1 — Relational Model & Query Basics",
+          "week": 1,
+          "order": 1,
+          "type": "module",
+          "hours": 14,
+          "summary": "Tables, keys, constraints, NULL, the logical order of SELECT, joins, aggregation, set operations, and the first habits that make SQL correct.",
+          "tags": [
+            "sql",
+            "relational-model",
+            "keys",
+            "null",
+            "joins",
+            "aggregation",
+            "select-order"
+          ],
+          "word_count": 2347,
+          "headings": [
+            "1. Relational model vs document assumptions",
+            "2. The shared sample schema",
+            "3. DDL, DML, DQL, DCL, TCL",
+            "4. Keys, constraints and referential integrity",
+            "5. NULL and three-valued logic",
+            "6. The logical order of SELECT",
+            "7. Joins, all of them",
+            "8. Predicates, grouping and set operations",
+            "9. Lab, Break it, Deliver, Self-check"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-2-joins-ctes-and-window-functions",
+          "title": "Week 2 — Joins, CTEs & Window Functions",
+          "week": 2,
+          "order": 2,
+          "type": "module",
+          "hours": 16,
+          "summary": "Join row-count traps, conditional aggregation, recursive CTEs, gaps and islands, ranking, running totals, and cohort queries with window functions.",
+          "tags": [
+            "joins",
+            "cte",
+            "recursive-cte",
+            "window-functions",
+            "gaps-and-islands",
+            "cohorts",
+            "analytics"
+          ],
+          "word_count": 2335,
+          "headings": [
+            "1. Join fan-out and inflated sums",
+            "2. Filters: ON vs WHERE, and anti-joins",
+            "3. Conditional aggregation and pivots",
+            "4. CTE vs subquery vs view vs temporary table",
+            "5. Recursive CTEs: hierarchies and series",
+            "6. Window functions",
+            "7. Gaps, islands, median, cohorts",
+            "8. Window frame pitfalls",
+            "9. Lab, Break it, Deliver, Self-check"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-3-indexes-and-query-plans",
+          "title": "Week 3 — Indexes & Query Plans",
+          "week": 3,
+          "order": 3,
+          "type": "module",
+          "hours": 16,
+          "summary": "B-tree internals, EXPLAIN ANALYZE, composite and covering indexes, partial indexes, sargability, statistics, and a repeatable slow-query method.",
+          "tags": [
+            "indexes",
+            "explain",
+            "query-plan",
+            "performance",
+            "b-tree",
+            "sargability",
+            "statistics"
+          ],
+          "word_count": 2328,
+          "headings": [
+            "1. Index structures and physical order",
+            "2. EXPLAIN vs EXPLAIN ANALYZE",
+            "3. Composite indexes, column order, covering",
+            "4. Partial and expression indexes",
+            "5. Sargability: making the index usable",
+            "6. Pagination",
+            "7. Write cost and statistics",
+            "8. A five-step slow-query checklist",
+            "9. Lab, Break it, Deliver, Self-check"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-4-transactions-and-concurrency",
+          "title": "Week 4 — Transactions & Concurrency",
+          "week": 4,
+          "order": 4,
+          "type": "module",
+          "hours": 16,
+          "summary": "ACID, isolation anomalies, MVCC, locks, deadlocks, optimistic and pessimistic concurrency, two-phase commit, and transaction design under real load.",
+          "tags": [
+            "transactions",
+            "acid",
+            "isolation",
+            "mvcc",
+            "locks",
+            "deadlocks",
+            "concurrency"
+          ],
+          "word_count": 1993,
+          "headings": [
+            "1. Concepts (5 h)",
+            "2. Lab — two races, two fixes (3 h)",
+            "3. Break it on purpose (1.5 h)",
+            "4. Deliver",
+            "5. Self-check",
+            "6. Interview answer pattern"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-5-schema-design-and-migrations",
+          "title": "Week 5 — Schema Design & Migrations",
+          "week": 5,
+          "order": 5,
+          "type": "module",
+          "hours": 16,
+          "summary": "Normalization, denormalization, keys and constraints, many-to-many and hierarchical data, temporal tables, multi-tenancy, naming, and safe expand-and-contract migrations.",
+          "tags": [
+            "schema-design",
+            "normalization",
+            "constraints",
+            "hierarchies",
+            "temporal-data",
+            "multi-tenancy",
+            "migrations"
+          ],
+          "word_count": 2181,
+          "headings": [
+            "1. Concepts (5 h)",
+            "2. Lab — migrate a live table (3 h)",
+            "3. Break it on purpose (1.5 h)",
+            "4. Deliver",
+            "5. Self-check",
+            "6. Interview answer pattern"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-6-scaling-and-distributed-data",
+          "title": "Week 6 — Scaling & Distributed Data",
+          "week": 6,
+          "order": 6,
+          "type": "module",
+          "hours": 18,
+          "summary": "Replication, read replicas, partitioning, sharding, CAP and consistency models, quorum writes, distributed SQL, connection pooling, caching, and failure modes.",
+          "tags": [
+            "replication",
+            "sharding",
+            "partitioning",
+            "consistency",
+            "cap",
+            "distributed-sql",
+            "pooling",
+            "caching"
+          ],
+          "word_count": 2164,
+          "headings": [
+            "1. Concepts (6 h)",
+            "2. Lab — scale, then break (3 h)",
+            "3. Break it on purpose (1.5 h)",
+            "4. Deliver",
+            "5. Self-check",
+            "6. Interview answer pattern"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "projects",
+          "title": "Database & SQL Capstone",
+          "week": 6,
+          "order": 7,
+          "type": "project",
+          "hours": 12,
+          "summary": "Four portfolio artefacts: a query-tuning notebook, a zero-downtime migration plan, a concurrency incident report, and a sharded data design review.",
+          "tags": [
+            "projects",
+            "capstone",
+            "query-tuning",
+            "migrations",
+            "concurrency",
+            "sharding",
+            "portfolio"
+          ],
+          "word_count": 1191,
+          "headings": [
+            "1. Query-tuning notebook",
+            "2. Zero-downtime migration plan",
+            "3. Concurrency incident report",
+            "4. Sharded data design review",
+            "Break it",
+            "Self-check"
           ]
         }
       ]
@@ -857,10 +1137,10 @@
       "tagline": "Modern Java end to end — language core, concurrency, toolchain, and the JVM",
       "accent": "sky",
       "icon": "coffee",
-      "duration": "7 weeks",
+      "duration": "8 weeks",
       "directory": "Java Developer",
-      "module_count": 9,
-      "total_hours": 132,
+      "module_count": 10,
+      "total_hours": 140,
       "modules": [
         {
           "track": "java",
@@ -870,7 +1150,7 @@
           "order": 0,
           "type": "overview",
           "hours": 2,
-          "summary": "A 7-week path through modern Java — language core through the JVM, concurrency, tooling, and the design idioms employers actually expect.",
+          "summary": "An 8-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, and current interview questions.",
           "tags": [
             "java",
             "jdk",
@@ -880,11 +1160,11 @@
             "testing",
             "jvm"
           ],
-          "word_count": 1634,
+          "word_count": 1715,
           "headings": [
             "The version landscape (September 2026)",
             "Where the modern features came from",
-            "The 7-week map",
+            "The 8-week map",
             "Environment setup (first hour)",
             "Working rhythm",
             "The habits that make you employable",
@@ -1121,6 +1401,41 @@
             "Portfolio polish (1 h)",
             "The 30-minute project deep-dive (STAR)",
             "After the path: where to go next"
+          ]
+        },
+        {
+          "track": "java",
+          "slug": "week-8-interview-questions-and-answers",
+          "title": "Week 8 — Interview Questions & Answers",
+          "week": 8,
+          "order": 9,
+          "type": "module",
+          "hours": 8,
+          "summary": "Current Java interview questions with answer patterns: records, sealed hierarchies, pattern matching, virtual threads, JVM diagnosis, concurrency, collections, and company-flavoured scenario prompts.",
+          "tags": [
+            "interview",
+            "java-21",
+            "java-25",
+            "records",
+            "sealed",
+            "virtual-threads",
+            "jvm",
+            "concurrency",
+            "scenarios"
+          ],
+          "word_count": 6132,
+          "headings": [
+            "1. What changed by 2026",
+            "2. Language and data-structure questions (Q1–Q8)",
+            "3. Concurrency questions (Q9–Q14)",
+            "4. JVM and runtime questions (Q15–Q18)",
+            "5. Design, API and scenario questions (Q19–Q23)",
+            "6. Sources used for this revision (checked 29 Nov 2026)",
+            "7. Lab — run and review a mock interview (3 h)",
+            "8. Break-it drills (1 h)",
+            "9. Deliverable — the interview rehearsal pack",
+            "10. Self-check",
+            "11. Cheat sheet"
           ]
         }
       ]

@@ -2,7 +2,7 @@
 
 Serves the learning-path markdown folders as a browsable curriculum:
 
-    GET /api/tracks            -> both tracks with their week/module outline
+    GET /api/tracks            -> every track with its week/module outline
     GET /api/manifest          -> every module's metadata (no body text)
     GET /api/modules/{track}/{slug} -> one module: metadata + rendered HTML
     GET /api/search?q=...      -> matching modules by title, summary, tags and body
@@ -42,7 +42,15 @@ TRACKS: dict[str, dict[str, str]] = {
         "tagline": "Zero to production-grade Spring Boot, one week at a time",
         "accent": "lime",
         "icon": "leaf",
-        "duration": "5 weeks",
+        "duration": "6 weeks",
+    },
+    "database": {
+        "title": "Database & SQL",
+        "directory": "Database & SQL",
+        "tagline": "From correct queries to fast, safe data systems — indexes, transactions, MVCC, and schema design",
+        "accent": "indigo",
+        "icon": "database",
+        "duration": "6 weeks",
     },
     "claude": {
         "title": "Claude Certification",
@@ -66,7 +74,7 @@ TRACKS: dict[str, dict[str, str]] = {
         "tagline": "Modern Java end to end — language core, concurrency, toolchain, and the JVM",
         "accent": "sky",
         "icon": "coffee",
-        "duration": "7 weeks",
+        "duration": "8 weeks",
     },
     "finetune": {
         "title": "Fine-Tuning",

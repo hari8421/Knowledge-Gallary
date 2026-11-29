@@ -5,7 +5,7 @@ week: 0
 order: 0
 type: "overview"
 hours: 2
-summary: "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, then production engineering."
+summary: "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, and current interview questions."
 tags: ["java", "spring-boot", "maven", "roadmap", "career"]
 ---
 
@@ -19,8 +19,12 @@ REST APIs, persistence, transactions, security, testing, and deployments. Spring
 value proposition is that it removes configuration so you can spend your time on that
 business logic.
 
-**Time commitment.** ~5 weeks at **12–15 focused hours per week** for someone new to Java;
-~3 weeks if you already write Java daily.
+**Time commitment.** ~6 weeks at **12–15 focused hours per week** for someone new to Java;
+~3–4 weeks if you already write Java daily.
+
+**Companion track.** [`Database & SQL`](../Database%20%26%20SQL) goes deeper on query plans,
+indexes, isolation levels, migrations, and the data-layer failures that Spring applications
+actually hit.
 
 ---
 
@@ -39,7 +43,7 @@ business logic.
 
 ---
 
-## The 5-week map
+## The 6-week map
 
 ### Week 1 — Java that you actually need
 OOP, collections, generics, streams, exceptions, records, `Optional`, and the JVM/toolchain
@@ -77,6 +81,13 @@ microservice boundaries, observability.
 - **Lab:** containerise, add a CI pipeline that runs tests and builds the image, add metrics
   and health checks, and load-test it.
 - **Why:** shipping is part of the job.
+
+### Week 6 — Interview questions and answers
+Current questions drawn from 2026 guides and candidate-reported prompts: auto-configuration,
+proxy boundaries, transactions, JPA performance, security, observability, messaging, and
+production failure scenarios.
+- **Lab:** run a mock interview where every answer must name the guarantee and failure mode.
+- **Why:** senior interviews test what happens under load and failure, not annotation recall.
 
 ### Capstone
 One full system: secured REST API, database, tests, container, CI, docs. See `projects.md`.

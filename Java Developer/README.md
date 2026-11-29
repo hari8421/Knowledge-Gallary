@@ -5,7 +5,7 @@ week: 0
 order: 0
 type: "overview"
 hours: 2
-summary: "A 7-week path through modern Java — language core through the JVM, concurrency, tooling, and the design idioms employers actually expect."
+summary: "An 8-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, and current interview questions."
 tags: ["java", "jdk", "records", "virtual-threads", "maven", "testing", "jvm"]
 ---
 
@@ -19,6 +19,9 @@ Java-8 relic, and not a framework tour. This is the **language** path.
 > [`Spring Boot Developer`](../Spring%20Boot%20Developer) teaches the framework on
 > top of them. If you are going to Spring, do this track first — you will understand every
 > annotation, every lambda the framework hands you, and every stack trace far better.
+>
+> **For the data side**, see [`Database & SQL`](../Database%20%26%20SQL). Query plans,
+> transactions, and schema design are the other half of backend interviews.
 
 ---
 
@@ -83,7 +86,7 @@ proves it". Where you see a modern Java feature, ask what failure it makes impos
 
 ---
 
-## The 7-week map
+## The 8-week map
 
 ### Week 1 — Language core
 Types and the type system, objects and immutability, records, sealed types, generics,
@@ -131,6 +134,13 @@ modelling, API design, backwards compatibility, module and package design, code 
 - **Lab:** refactor a procedural codebase into a modular, immutable, well-typed domain
   with a documented public API.
 - **Why:** the last mile between working code and good code.
+
+### Week 8 — Interview questions and answers
+Current questions collected from 2026 interview guides and candidate-reported prompts: records,
+sealed types, pattern matching, virtual threads, JVM diagnosis, collections, concurrency, and
+company-flavoured scenarios.
+- **Lab:** answer twenty questions out loud, then defend the follow-ups without notes.
+- **Why:** knowing Java and explaining Java under pressure are different skills.
 
 ### Projects
 See `projects.md` — six builds from a CLI to a high-throughput service, plus a capstone.
