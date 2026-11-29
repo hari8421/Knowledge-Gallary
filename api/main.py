@@ -42,7 +42,7 @@ TRACKS: dict[str, dict[str, str]] = {
         "tagline": "Zero to production-grade Spring Boot, one week at a time",
         "accent": "lime",
         "icon": "leaf",
-        "duration": "6 weeks",
+        "duration": "7 weeks",
     },
     "database": {
         "title": "Database & SQL",
@@ -50,7 +50,7 @@ TRACKS: dict[str, dict[str, str]] = {
         "tagline": "From correct queries to fast, safe data systems — indexes, transactions, MVCC, and schema design",
         "accent": "indigo",
         "icon": "database",
-        "duration": "6 weeks",
+        "duration": "7 weeks",
     },
     "claude": {
         "title": "Claude Certification",
@@ -74,7 +74,7 @@ TRACKS: dict[str, dict[str, str]] = {
         "tagline": "Modern Java end to end — language core, concurrency, toolchain, and the JVM",
         "accent": "sky",
         "icon": "coffee",
-        "duration": "8 weeks",
+        "duration": "9 weeks",
     },
     "finetune": {
         "title": "Fine-Tuning",

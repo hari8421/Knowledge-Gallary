@@ -5,7 +5,7 @@ week: 0
 order: 0
 type: "overview"
 hours: 2
-summary: "An 8-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, and current interview questions."
+summary: "A 9-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, interview questions, and a coding round."
 tags: ["java", "jdk", "records", "virtual-threads", "maven", "testing", "jvm"]
 ---
 
@@ -86,7 +86,7 @@ proves it". Where you see a modern Java feature, ask what failure it makes impos
 
 ---
 
-## The 8-week map
+## The 9-week map
 
 ### Week 1 — Language core
 Types and the type system, objects and immutability, records, sealed types, generics,
@@ -141,6 +141,12 @@ sealed types, pattern matching, virtual threads, JVM diagnosis, collections, con
 company-flavoured scenarios.
 - **Lab:** answer twenty questions out loud, then defend the follow-ups without notes.
 - **Why:** knowing Java and explaining Java under pressure are different skills.
+
+### Week 9 — Programming round
+Company-pattern coding problems with Java solutions: two pointers, hash maps, binary search,
+trees, graphs, dynamic programming, heaps, intervals, and backtracking.
+- **Lab:** solve twelve problems under timed conditions, stating each approach before typing.
+- **Why:** the programming round rewards pattern recognition and complexity reasoning, not memorised answers.
 
 ### Projects
 See `projects.md` — six builds from a CLI to a high-throughput service, plus a capstone.

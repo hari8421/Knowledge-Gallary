@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:39:43.862612+00:00",
+  "generated_at": "2026-11-29T11:05:29.688198+00:00",
   "tracks": [
     {
       "id": "ai",
@@ -181,10 +181,10 @@
       "tagline": "Zero to production-grade Spring Boot, one week at a time",
       "accent": "lime",
       "icon": "leaf",
-      "duration": "6 weeks",
+      "duration": "7 weeks",
       "directory": "Spring Boot Developer",
-      "module_count": 8,
-      "total_hours": 109,
+      "module_count": 9,
+      "total_hours": 117,
       "modules": [
         {
           "track": "spring",
@@ -194,7 +194,7 @@
           "order": 0,
           "type": "overview",
           "hours": 2,
-          "summary": "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, and current interview questions.",
+          "summary": "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, interview questions, and a coding round.",
           "tags": [
             "java",
             "spring-boot",
@@ -202,10 +202,10 @@
             "roadmap",
             "career"
           ],
-          "word_count": 1116,
+          "word_count": 1170,
           "headings": [
             "The version matrix (get this right on day one)",
-            "The 6-week map",
+            "The 7-week map",
             "Project ladder",
             "Environment setup (first hour)",
             "Learning rhythm",
@@ -411,6 +411,35 @@
             "7. Practical section — mock interview lab",
             "8. Cheat sheet"
           ]
+        },
+        {
+          "track": "spring",
+          "slug": "week-7-programming-round",
+          "title": "Week 7 — Programming Round",
+          "week": 7,
+          "order": 8,
+          "type": "module",
+          "hours": 8,
+          "summary": "Backend-flavoured coding interview problems with Java solutions: sliding windows, hash maps, heaps, intervals, dependency graphs, binary search, tries, and deduplication — with complexity analysis and interview talk-tracks.",
+          "tags": [
+            "interview",
+            "programming-round",
+            "dsa",
+            "java",
+            "backend",
+            "coding",
+            "complexity"
+          ],
+          "word_count": 7042,
+          "headings": [
+            "1. What a backend programming round actually tests",
+            "2. A repeatable talk-track for coding problems",
+            "3. Pattern → complexity → production failure mode",
+            "4. Problems",
+            "5. How this list was assembled (29 Nov 2026)",
+            "6. Cheat sheet",
+            "7. Practical section — programming-round lab"
+          ]
         }
       ]
     },
@@ -420,10 +449,10 @@
       "tagline": "From correct queries to fast, safe data systems — indexes, transactions, MVCC, and schema design",
       "accent": "indigo",
       "icon": "database",
-      "duration": "6 weeks",
+      "duration": "7 weeks",
       "directory": "Database & SQL",
-      "module_count": 8,
-      "total_hours": 110,
+      "module_count": 9,
+      "total_hours": 118,
       "modules": [
         {
           "track": "database",
@@ -433,7 +462,7 @@
           "order": 0,
           "type": "overview",
           "hours": 2,
-          "summary": "A 6-week path from correct SQL to safe, fast data systems: query craft, window functions, indexes, transactions, schema design, and distributed data.",
+          "summary": "A 7-week path from correct SQL to safe, fast data systems: query craft, window functions, indexes, transactions, schema design, distributed data, and a SQL coding round.",
           "tags": [
             "database",
             "sql",
@@ -443,10 +472,10 @@
             "schema-design",
             "interview"
           ],
-          "word_count": 965,
+          "word_count": 1023,
           "headings": [
             "The version landscape (November 2026)",
-            "The 6-week map",
+            "The 7-week map",
             "How to answer database interview questions",
             "Working rhythm",
             "Sources used for this revision (checked 29 Nov 2026)",
@@ -657,6 +686,44 @@
             "4. Sharded data design review",
             "Break it",
             "Self-check"
+          ]
+        },
+        {
+          "track": "database",
+          "slug": "week-7-sql-programming-round",
+          "title": "Week 7 — SQL Programming Round",
+          "week": 7,
+          "order": 8,
+          "type": "module",
+          "hours": 8,
+          "summary": "SQL coding interview problems by pattern: top-N per group, running totals, deduplication, gaps and islands, funnels, pivots, recursive CTEs, set operations, percentiles, and cohorts — with correctness and performance notes.",
+          "tags": [
+            "interview",
+            "programming-round",
+            "sql",
+            "coding",
+            "window-functions",
+            "cte",
+            "patterns"
+          ],
+          "word_count": 8078,
+          "headings": [
+            "1. How to run a SQL programming round",
+            "2. The shared sample schema",
+            "3. Top-N per group (Problems 1–2)",
+            "4. Running totals and frames (Problem 3)",
+            "5. Deduplication (Problems 4–5)",
+            "6. Gaps and islands (Problem 6)",
+            "7. Funnels (Problem 7)",
+            "8. Conditional aggregation and pivots (Problem 8)",
+            "9. Recursive CTEs and generated series (Problems 9–10)",
+            "10. Anti-joins and set operations (Problems 11–12)",
+            "11. Percentiles (Problem 13)",
+            "12. Cohort retention (Problem 14)",
+            "13. Sessionisation (Problem 15)",
+            "14. Cost map: pattern → typical cost → what breaks at hundreds of millions of rows",
+            "15. How this list was assembled (29 Nov 2026)",
+            "16. Lab, Break it, Deliver, Self-check"
           ]
         }
       ]
@@ -1137,10 +1204,10 @@
       "tagline": "Modern Java end to end — language core, concurrency, toolchain, and the JVM",
       "accent": "sky",
       "icon": "coffee",
-      "duration": "8 weeks",
+      "duration": "9 weeks",
       "directory": "Java Developer",
-      "module_count": 10,
-      "total_hours": 140,
+      "module_count": 11,
+      "total_hours": 150,
       "modules": [
         {
           "track": "java",
@@ -1150,7 +1217,7 @@
           "order": 0,
           "type": "overview",
           "hours": 2,
-          "summary": "An 8-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, and current interview questions.",
+          "summary": "A 9-week path through modern Java — language core through the JVM, concurrency, tooling, design idioms, interview questions, and a coding round.",
           "tags": [
             "java",
             "jdk",
@@ -1160,11 +1227,11 @@
             "testing",
             "jvm"
           ],
-          "word_count": 1715,
+          "word_count": 1768,
           "headings": [
             "The version landscape (September 2026)",
             "Where the modern features came from",
-            "The 8-week map",
+            "The 9-week map",
             "Environment setup (first hour)",
             "Working rhythm",
             "The habits that make you employable",
@@ -1436,6 +1503,45 @@
             "9. Deliverable — the interview rehearsal pack",
             "10. Self-check",
             "11. Cheat sheet"
+          ]
+        },
+        {
+          "track": "java",
+          "slug": "week-9-programming-round",
+          "title": "Week 9 — Programming Round",
+          "week": 9,
+          "order": 10,
+          "type": "module",
+          "hours": 10,
+          "summary": "Company-pattern coding interview problems with Java solutions: two pointers, hash maps, binary search, trees, graphs, dynamic programming, heaps, intervals, and backtracking — with complexity analysis and interview talk-tracks.",
+          "tags": [
+            "interview",
+            "programming-round",
+            "dsa",
+            "java",
+            "coding",
+            "complexity",
+            "patterns"
+          ],
+          "word_count": 6827,
+          "headings": [
+            "1. How to run a programming round",
+            "2. Pattern selection and scale limits",
+            "3. Two pointers and sliding window",
+            "4. Hash maps",
+            "5. Binary search",
+            "6. Trees",
+            "7. Graphs",
+            "8. Dynamic programming",
+            "9. Heaps",
+            "10. Intervals",
+            "11. Backtracking",
+            "12. Trie",
+            "13. Company-flavoured framing (29 Nov 2026)",
+            "14. Lab — timed mock programming round (3 h)",
+            "15. Break-it drills (1 h)",
+            "16. Deliverable",
+            "17. Self-check"
           ]
         }
       ]

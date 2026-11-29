@@ -5,7 +5,7 @@ week: 0
 order: 0
 type: "overview"
 hours: 2
-summary: "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, and current interview questions."
+summary: "A zero-to-production Java Spring Boot roadmap: language, framework, web and data, testing and security, production engineering, interview questions, and a coding round."
 tags: ["java", "spring-boot", "maven", "roadmap", "career"]
 ---
 
@@ -19,8 +19,8 @@ REST APIs, persistence, transactions, security, testing, and deployments. Spring
 value proposition is that it removes configuration so you can spend your time on that
 business logic.
 
-**Time commitment.** ~6 weeks at **12–15 focused hours per week** for someone new to Java;
-~3–4 weeks if you already write Java daily.
+**Time commitment.** ~7 weeks at **12–15 focused hours per week** for someone new to Java;
+~4 weeks if you already write Java daily.
 
 **Companion track.** [`Database & SQL`](../Database%20%26%20SQL) goes deeper on query plans,
 indexes, isolation levels, migrations, and the data-layer failures that Spring applications
@@ -43,7 +43,7 @@ actually hit.
 
 ---
 
-## The 6-week map
+## The 7-week map
 
 ### Week 1 — Java that you actually need
 OOP, collections, generics, streams, exceptions, records, `Optional`, and the JVM/toolchain
@@ -88,6 +88,12 @@ proxy boundaries, transactions, JPA performance, security, observability, messag
 production failure scenarios.
 - **Lab:** run a mock interview where every answer must name the guarantee and failure mode.
 - **Why:** senior interviews test what happens under load and failure, not annotation recall.
+
+### Week 7 — Programming round
+Backend-flavoured coding problems with Java solutions: rolling windows, deduplication, top-K,
+dependency graphs, interval merging, binary search on an answer, and tries.
+- **Lab:** solve ten problems with a time limit, then explain the complexity and production failure mode.
+- **Why:** the framework will not rescue a bad algorithm.
 
 ### Capstone
 One full system: secured REST API, database, tests, container, CI, docs. See `projects.md`.

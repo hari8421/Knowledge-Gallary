@@ -5,9 +5,9 @@ Ten complete, project-first collections — nine technical paths and one pantry-
 | Folder | What it is |
 | --- | --- |
 | [`AI Developer/`](./AI%20Developer) | **AI Developer** — 4 weeks. From working software developer to shipping AI products. |
-| [`Java Developer/`](./Java%20Developer) | **Java Developer** — 8 weeks. Language core, concurrency, toolchain, JVM, and a current interview Q&A module, up to Java 27. |
-| [`Spring Boot Developer/`](./Spring%20Boot%20Developer) | **Java Spring Boot Developer** — 6 weeks. From modern Java to a containerised, secured, tested service, plus a current interview Q&A module. |
-| [`Database & SQL/`](./Database%20%26%20SQL) | **Database & SQL** — 6 weeks. Correct queries, window functions, query plans, indexes, transactions, schema design, and distributed data. |
+| [`Java Developer/`](./Java%20Developer) | **Java Developer** — 9 weeks. Language core, concurrency, toolchain, JVM, interview Q&A, and a Java programming round, up to Java 27. |
+| [`Spring Boot Developer/`](./Spring%20Boot%20Developer) | **Java Spring Boot Developer** — 7 weeks. From modern Java to a containerised, secured, tested service, plus interview Q&A and a backend programming round. |
+| [`Database & SQL/`](./Database%20%26%20SQL) | **Database & SQL** — 7 weeks. Correct queries, window functions, query plans, indexes, transactions, schema design, distributed data, and a SQL programming round. |
 | [`Claude Certification/`](./Claude%20Certification) | **Claude Certification** — 6 weeks. Preparation for Anthropic's four Claude exams, built around the Developer track. |
 | [`System Design/`](./System%20Design) | **System Design** — 6 weeks. From "it works" to "it survives 100x, a region failure, and a cost review". |
 | [`Fine-Tuning/`](./Fine-Tuning) | **Fine-Tuning** — 3–4 weeks. Turn a downloaded model into your own: datasets, LoRA/QLoRA, first training run, honest evaluation, GGUF in LM Studio. |
@@ -15,7 +15,7 @@ Ten complete, project-first collections — nine technical paths and one pantry-
 | [`RAG Engineering/`](./RAG%20Engineering) | **RAG Engineering** — 3–4 weeks. Make a model answer from your own documents, with citations, hybrid retrieval, and a measured eval suite. |
 | [`Everyday Recipe Book/`](./Everyday%20Recipe%20Book) | **Everyday Recipe Book** — cook anytime. 37 collections and 200+ Indian and world dishes built from pantry staples, with substitutions, doneness cues and cook-alongs. |
 
-189,000+ words across 102 modules, 532 runnable code blocks, and a **practical section in
+211,000+ words across 105 modules, 584 runnable code blocks, and a **practical section in
 every single module**: a hands-on lab, a set of debugging drills, a deliverable to push to
 GitHub, and a self-check. The recipe book alone holds 37 collections with more than 200 dishes.
 
@@ -28,7 +28,7 @@ GitHub, and a self-check. The recipe book alone holds 37 collections with more t
 | Content | Markdown files with YAML frontmatter (the source of truth) |
 | Backend | Python 3.10+ · FastAPI · Uvicorn · PyYAML · markdown-it-py |
 | Frontend | TypeScript · React 18 · Vite 5 · Tailwind CSS 3 · marked + DOMPurify |
-| Data | None — all 102 modules ship in the repository |
+| Data | None — all 105 modules ship in the repository |
 
 The frontend prefers the live FastAPI API when it is running and falls back to a bundled
 snapshot, so the site works even with no backend up. The snapshot is split in two —

@@ -5,7 +5,7 @@ week: 0
 order: 0
 type: "overview"
 hours: 2
-summary: "A 6-week path from correct SQL to safe, fast data systems: query craft, window functions, indexes, transactions, schema design, and distributed data."
+summary: "A 7-week path from correct SQL to safe, fast data systems: query craft, window functions, indexes, transactions, schema design, distributed data, and a SQL coding round."
 tags: ["database", "sql", "postgres", "indexes", "transactions", "schema-design", "interview"]
 ---
 
@@ -43,7 +43,7 @@ plans and isolation behaviour, switching engines is a syntax-and-defaults exerci
 
 ---
 
-## The 6-week map
+## The 7-week map
 
 ### Week 1 — Relational model & query basics
 Tables, keys, constraints, NULL and three-valued logic, logical `SELECT` order, joins,
@@ -82,6 +82,12 @@ Replication, read replicas, partitioning, sharding, CAP, consistency models, quo
 distributed SQL, pooling, and caching.
 - **Lab:** design a sharded schema, then write the failure review for a replica-lag incident.
 - **Why:** this is the level expected in senior backend and system-design interviews.
+
+### Week 7 — SQL programming round
+SQL coding problems by pattern: top-N per group, running totals, deduplication, gaps and
+islands, funnels, pivots, recursive CTEs, anti-joins, percentiles, and cohorts.
+- **Lab:** solve twelve problems against PostgreSQL with a time limit and explain each grain.
+- **Why:** SQL rounds test correctness under NULLs and ties as much as syntax.
 
 ### Projects
 See `projects.md` — a query-tuning notebook, a migration plan, a concurrency incident report,
