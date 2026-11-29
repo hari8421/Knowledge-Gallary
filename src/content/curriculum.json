@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-20T08:04:38.161050+00:00",
+  "generated_at": "2026-11-29T10:10:02.858177+00:00",
   "tracks": [
     {
       "id": "ai",
@@ -1646,6 +1646,1156 @@
             "Capstone — *\"Ship a knowledge product\"*",
             "Portfolio polish",
             "The interview script you are building toward"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Everyday Recipe Book",
+      "tagline": "Simple Indian and world dishes made from what is already in your kitchen",
+      "accent": "emerald",
+      "icon": "chef-hat",
+      "duration": "cook anytime",
+      "directory": "recipe-book-path",
+      "module_count": 37,
+      "total_hours": 42,
+      "modules": [
+        {
+          "track": "recipes",
+          "slug": "README",
+          "title": "Everyday Recipe Book — Start Here",
+          "week": 0,
+          "order": 0,
+          "type": "overview",
+          "hours": 1,
+          "summary": "A practical, pantry-first recipe book: simple Indian dishes and global weeknight favourites you can cook without a special shopping trip.",
+          "tags": [
+            "overview",
+            "pantry",
+            "beginner",
+            "meal-planning",
+            "kitchen-basics"
+          ],
+          "word_count": 1591,
+          "headings": [
+            "The pantry this book assumes",
+            "How every recipe is written",
+            "The map of this book",
+            "The one framework that makes all of this easy",
+            "A few rules worth keeping",
+            "How to use this platform",
+            "The metric you are optimising for"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-breakfasts",
+          "title": "Indian Breakfasts",
+          "week": 1,
+          "order": 1,
+          "type": "module",
+          "hours": 1,
+          "summary": "Four reliable mornings: kanda poha, rava upma, aloo paratha and egg bhurji — all from rice, flour, potato, onion and eggs.",
+          "tags": [
+            "indian",
+            "breakfast",
+            "poha",
+            "upma",
+            "paratha",
+            "eggs",
+            "15-minute"
+          ],
+          "word_count": 2053,
+          "headings": [
+            "1. Kanda Poha (flattened rice with potato)",
+            "2. Rava Upma (semolina porridge, savoury)",
+            "3. Aloo Paratha (stuffed potato flatbread)",
+            "4. Egg Bhurji (spicy scrambled eggs)",
+            "5. Practice — cook one breakfast three ways",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-one-pot-meals",
+          "title": "Indian One-Pot Meals",
+          "week": 2,
+          "order": 2,
+          "type": "module",
+          "hours": 1,
+          "summary": "Dal tadka, masala khichdi, jeera rice and egg curry — the four dishes that turn rice, lentils and eggs into complete dinners.",
+          "tags": [
+            "indian",
+            "dal",
+            "khichdi",
+            "rice",
+            "curry",
+            "one-pot",
+            "dinner"
+          ],
+          "word_count": 1933,
+          "headings": [
+            "1. Dal Tadka (tempered yellow lentils)",
+            "2. Masala Khichdi (rice and lentils in one pot)",
+            "3. Jeera Rice (cumin rice)",
+            "4. Egg Curry",
+            "5. Practice — one base, three dinners",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-snacks-and-sides",
+          "title": "Indian Snacks & Sides",
+          "week": 3,
+          "order": 3,
+          "type": "module",
+          "hours": 1,
+          "summary": "Aloo jeera, besan pakora, cucumber raita and green chutney — small dishes that fix a thali or survive a tea break.",
+          "tags": [
+            "indian",
+            "snacks",
+            "sides",
+            "potato",
+            "besan",
+            "raita",
+            "chutney"
+          ],
+          "word_count": 1731,
+          "headings": [
+            "1. Aloo Jeera (cumin potatoes)",
+            "2. Besan Pakora (chickpea-flour fritters)",
+            "3. Cucumber Raita (yoghurt side)",
+            "4. Green Chutney (coriander-mint)",
+            "5. Practice — build a snack plate",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-sweets",
+          "title": "Indian Sweets",
+          "week": 4,
+          "order": 4,
+          "type": "module",
+          "hours": 1,
+          "summary": "Besan ladoo, sooji halwa, rice kheer and banana fritters — four sweets built from flour, ghee, milk and sugar.",
+          "tags": [
+            "indian",
+            "dessert",
+            "sweets",
+            "ladoo",
+            "halwa",
+            "kheer",
+            "five-ingredient"
+          ],
+          "word_count": 1736,
+          "headings": [
+            "1. Besan Ladoo (chickpea-flour balls)",
+            "2. Sooji Halwa (semolina pudding)",
+            "3. Rice Kheer (milk pudding)",
+            "4. Banana Fritters (quick banana pakora)",
+            "5. Practice — the roasting test",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-breakfasts",
+          "title": "World Breakfasts",
+          "week": 5,
+          "order": 5,
+          "type": "module",
+          "hours": 1,
+          "summary": "Shakshuka, pancakes, a yoghurt-oats bowl and a breakfast wrap — familiar morning food made with ordinary home ingredients.",
+          "tags": [
+            "world",
+            "breakfast",
+            "eggs",
+            "pancakes",
+            "yoghurt",
+            "wrap",
+            "quick"
+          ],
+          "word_count": 1662,
+          "headings": [
+            "1. Shakshuka (eggs in tomato sauce)",
+            "2. Quick Pancakes",
+            "3. Yoghurt & Oats Bowl (no-cook)",
+            "4. Breakfast Wrap",
+            "5. Practice — the empty-fridge breakfast",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-weeknight-mains",
+          "title": "World Weeknight Mains",
+          "week": 6,
+          "order": 6,
+          "type": "module",
+          "hours": 1,
+          "summary": "Garlic pasta, leftover fried rice, pantry chickpea soup and cheese quesadillas — four dinners in 20–30 minutes.",
+          "tags": [
+            "world",
+            "dinner",
+            "pasta",
+            "fried-rice",
+            "soup",
+            "quesadilla",
+            "20-minute"
+          ],
+          "word_count": 1753,
+          "headings": [
+            "1. Garlic & Chilli Pasta (aglio e olio)",
+            "2. Leftover Fried Rice",
+            "3. Pantry Chickpea Soup",
+            "4. Cheese Quesadilla",
+            "5. Practice — a 20-minute dinner drill",
+            "6. Self-check",
+            "7. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-snacks-and-desserts",
+          "title": "World Snacks & Desserts",
+          "week": 7,
+          "order": 7,
+          "type": "module",
+          "hours": 1,
+          "summary": "Hummus, garlic bread, crispy chickpeas, a microwave mug cake and honey yoghurt — easy food for sharing or for one.",
+          "tags": [
+            "world",
+            "snacks",
+            "dessert",
+            "chickpeas",
+            "bread",
+            "microwave",
+            "quick"
+          ],
+          "word_count": 1848,
+          "headings": [
+            "1. Quick Hummus",
+            "2. Garlic Bread",
+            "3. Crispy Chickpeas",
+            "4. Microwave Mug Cake",
+            "5. Honey-Cinnamon Yoghurt",
+            "6. Practice — snack for six",
+            "7. Self-check",
+            "8. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "pantry-and-substitutions",
+          "title": "Pantry & Substitutions",
+          "week": 8,
+          "order": 8,
+          "type": "module",
+          "hours": 1,
+          "summary": "The reference section: ingredient swaps, doneness cues, heat levels, food-safety rules and a leftover map for every recipe in the book.",
+          "tags": [
+            "reference",
+            "pantry",
+            "substitutions",
+            "food-safety",
+            "techniques",
+            "leftovers"
+          ],
+          "word_count": 2074,
+          "headings": [
+            "1. The master substitution table",
+            "2. Spices: what each one actually does",
+            "3. Doneness cues — the thing recipes cannot fully describe",
+            "4. Heat levels, in plain language",
+            "5. Ten techniques used in this book",
+            "6. Food safety and storage",
+            "7. The leftover map",
+            "8. Emergency dinners — pick a row",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "projects",
+          "title": "Kitchen Projects",
+          "week": 8,
+          "order": 9,
+          "type": "project",
+          "hours": 6,
+          "summary": "Three cook-alongs that turn recipes you have read into meals you can make from memory: a five-dinner week, a pantry challenge and a meal for guests.",
+          "tags": [
+            "projects",
+            "meal-planning",
+            "challenge",
+            "cook-along",
+            "practice"
+          ],
+          "word_count": 722,
+          "headings": [
+            "Project 1 — The five-dinner week",
+            "Project 2 — The pantry challenge",
+            "Project 3 — A meal for six",
+            "How to judge your own cooking",
+            "Self-check"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-breakfasts-2",
+          "title": "More Indian Breakfasts",
+          "week": 9,
+          "order": 10,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight more quick mornings: instant idli and dosa, besan chilla, bread upma, masala omelette, thepla, oats khichdi and semiya upma.",
+          "tags": [
+            "indian",
+            "breakfast",
+            "idli",
+            "dosa",
+            "chilla",
+            "vermicelli",
+            "quick"
+          ],
+          "word_count": 1451,
+          "headings": [
+            "1. Instant Rava Idli",
+            "2. Instant Rava Dosa",
+            "3. Besan Chilla (chickpea pancake)",
+            "4. Bread Upma",
+            "5. Masala Omelette",
+            "6. Thepla (spiced flatbread)",
+            "7. Oats Khichdi",
+            "8. Semiya Upma (vermicelli)",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-rice-and-pulao",
+          "title": "Indian Rice & Pulao",
+          "week": 10,
+          "order": 11,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight rice dishes: lemon rice, tomato rice, peas pulao, vegetable pulao, coconut rice, curd rice, tamarind rice and a quick egg biryani.",
+          "tags": [
+            "indian",
+            "rice",
+            "pulao",
+            "biryani",
+            "leftovers",
+            "one-pot"
+          ],
+          "word_count": 1475,
+          "headings": [
+            "1. Lemon Rice",
+            "2. Tomato Rice",
+            "3. Peas Pulao",
+            "4. Vegetable Pulao",
+            "5. Coconut Rice",
+            "6. Curd Rice",
+            "7. Tamarind Rice (pulihora style)",
+            "8. Quick Egg Biryani",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-roti-and-paratha",
+          "title": "Rotis, Parathas & Flatbreads",
+          "week": 11,
+          "order": 12,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven stovetop breads: phulka, plain paratha, gobi paratha, dal paratha, paneer paratha, quick puri and stovetop naan.",
+          "tags": [
+            "indian",
+            "bread",
+            "roti",
+            "paratha",
+            "puri",
+            "naan",
+            "atta"
+          ],
+          "word_count": 1207,
+          "headings": [
+            "1. Phulka (roti)",
+            "2. Plain Paratha",
+            "3. Gobi Paratha (cauliflower)",
+            "4. Dal Paratha",
+            "5. Paneer Paratha",
+            "6. Quick Puri",
+            "7. Stovetop Naan",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-dal-and-lentils",
+          "title": "Dals & Lentil Curries",
+          "week": 12,
+          "order": 13,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight lentil dishes: masoor dal, moong dal, chana dal, quick rajma, chole, dal dhokli, dry moong and kala chana.",
+          "tags": [
+            "indian",
+            "dal",
+            "lentils",
+            "chana",
+            "rajma",
+            "protein",
+            "budget"
+          ],
+          "word_count": 1441,
+          "headings": [
+            "1. Masoor Dal (red lentils)",
+            "2. Simple Moong Dal",
+            "3. Chana Dal Curry",
+            "4. Quick Rajma (kidney beans)",
+            "5. Chole (chickpea curry)",
+            "6. Dal Dhokli (dumplings in dal)",
+            "7. Sookhi Moong Dal (dry lentils)",
+            "8. Kala Chana (black chickpea curry)",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-vegetable-curries",
+          "title": "Everyday Vegetable Curries",
+          "week": 13,
+          "order": 14,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight vegetable dishes: aloo gobi, aloo matar, palak aloo, bhindi masala, baingan bharta, cabbage curry, paneer curry and mixed veg.",
+          "tags": [
+            "indian",
+            "vegetables",
+            "curry",
+            "potato",
+            "paneer",
+            "vegan-options"
+          ],
+          "word_count": 1407,
+          "headings": [
+            "1. Aloo Gobi",
+            "2. Aloo Matar",
+            "3. Palak Aloo",
+            "4. Bhindi Masala (okra)",
+            "5. Baingan Bharta (roasted aubergine)",
+            "6. Cabbage Curry",
+            "7. Paneer Curry",
+            "8. Mixed Vegetable Curry",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-eggs-and-chicken",
+          "title": "Eggs & Chicken, Indian Style",
+          "week": 14,
+          "order": 15,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven protein mains: masala egg rice, egg-potato curry, simple chicken curry, chicken pulao, yoghurt chicken, keema matar and masala egg toast.",
+          "tags": [
+            "indian",
+            "eggs",
+            "chicken",
+            "protein",
+            "curry",
+            "pulao"
+          ],
+          "word_count": 1264,
+          "headings": [
+            "1. Masala Egg Rice",
+            "2. Egg & Potato Curry",
+            "3. Simple Chicken Curry",
+            "4. Chicken Pulao",
+            "5. Yoghurt Chicken (pan-tandoori)",
+            "6. Keema Matar (mince & peas)",
+            "7. Masala Egg Toast",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-soups-and-comfort",
+          "title": "Indian Soups & Comfort Bowls",
+          "week": 15,
+          "order": 16,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven warming dishes: rasam, quick sambar, tomato soup, sweet corn soup, ven pongal, dal soup and aloo soup.",
+          "tags": [
+            "indian",
+            "soup",
+            "rasam",
+            "sambar",
+            "pongal",
+            "comfort",
+            "easy-digest"
+          ],
+          "word_count": 1248,
+          "headings": [
+            "1. Rasam",
+            "2. Quick Sambar",
+            "3. Tomato Soup",
+            "4. Sweet Corn Soup",
+            "5. Ven Pongal",
+            "6. Dal Soup",
+            "7. Aloo Soup",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-street-snacks",
+          "title": "Indian Street-Style Snacks",
+          "week": 16,
+          "order": 17,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight tea-time favourites: aloo chaat, chana chaat, bread pakora, quick samosa, instant dhokla, vada pav, bhel chaat and masala peanuts.",
+          "tags": [
+            "indian",
+            "snacks",
+            "chaat",
+            "samosa",
+            "dhokla",
+            "tea-time",
+            "street-food"
+          ],
+          "word_count": 1416,
+          "headings": [
+            "1. Aloo Chaat",
+            "2. Chana Chaat",
+            "3. Bread Pakora",
+            "4. Quick Samosa",
+            "5. Instant Dhokla",
+            "6. Vada Pav",
+            "7. Bhel-style Chaat",
+            "8. Masala Peanuts",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-sweets-and-drinks",
+          "title": "More Indian Sweets & Drinks",
+          "week": 17,
+          "order": 18,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight more treats and refreshers: coconut ladoo, rabri, bread pudding, lassi, chaas, masala chai, nimbu pani and peanut chikki.",
+          "tags": [
+            "indian",
+            "dessert",
+            "drinks",
+            "lassi",
+            "chai",
+            "coconut",
+            "quick"
+          ],
+          "word_count": 1198,
+          "headings": [
+            "1. Coconut Ladoo",
+            "2. Rabri",
+            "3. Bread Pudding",
+            "4. Sweet Lassi",
+            "5. Chaas (salted buttermilk)",
+            "6. Masala Chai",
+            "7. Nimbu Pani (lemonade)",
+            "8. Peanut Chikki",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-breakfasts-2",
+          "title": "More World Breakfasts",
+          "week": 18,
+          "order": 19,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven more morning meals: French toast, creamy scrambled eggs, omelette, porridge, peanut-butter banana toast, hash browns and egg muffins.",
+          "tags": [
+            "world",
+            "breakfast",
+            "french-toast",
+            "eggs",
+            "oats",
+            "potato",
+            "quick"
+          ],
+          "word_count": 1067,
+          "headings": [
+            "1. French Toast",
+            "2. Creamy Scrambled Eggs",
+            "3. Omelette",
+            "4. Porridge",
+            "5. Peanut-Butter Banana Toast",
+            "6. Hash Browns",
+            "7. Egg Muffins (mini frittatas)",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-pasta-and-noodles",
+          "title": "Pasta & Noodles",
+          "week": 19,
+          "order": 20,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight bowls of pasta and noodles: tomato pasta, mac and cheese, pasta e fagioli, cacio e pepe, peanut noodles, noodle stir-fry, baked pasta and tuna pasta.",
+          "tags": [
+            "world",
+            "pasta",
+            "noodles",
+            "cheese",
+            "beans",
+            "20-minute"
+          ],
+          "word_count": 1358,
+          "headings": [
+            "1. Tomato & Basil Pasta",
+            "2. Macaroni & Cheese",
+            "3. Pasta e Fagioli",
+            "4. Cacio e Pepe",
+            "5. Peanut Butter Noodles",
+            "6. Noodle Stir-Fry",
+            "7. Baked-Style Pasta (pan method)",
+            "8. Tuna Pasta",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-soups-and-stews",
+          "title": "Soups & Stews",
+          "week": 20,
+          "order": 21,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven filling soups: red lentil, black bean, minestrone, potato, chicken noodle, quick chilli and vegetable soup.",
+          "tags": [
+            "world",
+            "soup",
+            "stew",
+            "lentils",
+            "beans",
+            "chicken",
+            "one-pot"
+          ],
+          "word_count": 1169,
+          "headings": [
+            "1. Red Lentil Soup",
+            "2. Black Bean Soup",
+            "3. Minestrone",
+            "4. Potato Soup",
+            "5. Chicken Noodle Soup",
+            "6. Quick Chilli",
+            "7. Vegetable Soup",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-rice-and-grains",
+          "title": "Rice & Grains Around the World",
+          "week": 21,
+          "order": 22,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven grain dishes: simple risotto, Spanish rice, coconut rice, couscous, quinoa bowl, rice pudding and rice with beans.",
+          "tags": [
+            "world",
+            "rice",
+            "grains",
+            "risotto",
+            "couscous",
+            "quinoa",
+            "pudding"
+          ],
+          "word_count": 1090,
+          "headings": [
+            "1. Simple Risotto",
+            "2. Spanish Rice",
+            "3. Coconut Rice (world style)",
+            "4. Couscous",
+            "5. Quinoa Bowl",
+            "6. Rice Pudding",
+            "7. Rice & Beans",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-chicken-and-meat",
+          "title": "Simple Chicken & Meat Mains",
+          "week": 22,
+          "order": 23,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven quick protein dinners: pan chicken, honey garlic chicken, chicken stir-fry, meatballs, tacos, tuna patties and a chicken-rice skillet.",
+          "tags": [
+            "world",
+            "chicken",
+            "meat",
+            "tacos",
+            "meatballs",
+            "tuna",
+            "30-minute"
+          ],
+          "word_count": 1206,
+          "headings": [
+            "1. Pan-Seared Chicken",
+            "2. Honey Garlic Chicken",
+            "3. Chicken Stir-Fry",
+            "4. Simple Meatballs",
+            "5. Easy Tacos",
+            "6. Tuna Patties",
+            "7. Chicken & Rice Skillet",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-vegetarian-mains",
+          "title": "Vegetarian Mains",
+          "week": 23,
+          "order": 24,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight meat-free dinners: bean burgers, chickpea curry, tofu stir-fry, vegetable frittata, stuffed peppers, lentil pie, mushroom toast and cabbage stir-fry.",
+          "tags": [
+            "world",
+            "vegetarian",
+            "beans",
+            "tofu",
+            "eggs",
+            "lentils",
+            "dinner"
+          ],
+          "word_count": 1356,
+          "headings": [
+            "1. Bean Burgers",
+            "2. Chickpea Curry (quick)",
+            "3. Tofu Stir-Fry",
+            "4. Vegetable Frittata",
+            "5. Stuffed Peppers",
+            "6. Lentil Shepherd's Pie",
+            "7. Mushroom Toast",
+            "8. Cabbage Stir-Fry",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-breads-and-sandwiches",
+          "title": "Breads & Sandwiches",
+          "week": 24,
+          "order": 25,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven quick bread-based meals: grilled cheese, no-yeast pizza, flatbread, bruschetta, croutons, tuna sandwich and egg salad sandwich.",
+          "tags": [
+            "world",
+            "bread",
+            "sandwich",
+            "pizza",
+            "flatbread",
+            "quick",
+            "lunch"
+          ],
+          "word_count": 1082,
+          "headings": [
+            "1. Grilled Cheese",
+            "2. No-Yeast Pan Pizza",
+            "3. Flatbread",
+            "4. Bruschetta",
+            "5. Homemade Croutons",
+            "6. Tuna Sandwich",
+            "7. Egg Salad Sandwich",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "world-salads-and-dressings",
+          "title": "Salads & Dressings",
+          "week": 25,
+          "order": 26,
+          "type": "module",
+          "hours": 1,
+          "summary": "Seven fresh sides: chickpea salad, potato salad, cucumber salad, coleslaw, tomato salad, basic vinaigrette and fruit salad.",
+          "tags": [
+            "world",
+            "salad",
+            "dressing",
+            "vegetables",
+            "no-cook",
+            "sides"
+          ],
+          "word_count": 989,
+          "headings": [
+            "1. Chickpea Salad",
+            "2. Potato Salad",
+            "3. Cucumber Salad",
+            "4. Coleslaw",
+            "5. Tomato Salad",
+            "6. Basic Vinaigrette",
+            "7. Fruit Salad",
+            "8. Self-check",
+            "9. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-chutneys-and-pickles",
+          "title": "Chutneys & Pickles",
+          "week": 26,
+          "order": 27,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight small condiments that lift any meal: coconut chutney, tomato chutney, tamarind chutney, mint chutney, garlic pickle, lemon pickle, peanut chutney and onion chutney.",
+          "tags": [
+            "indian",
+            "chutney",
+            "pickle",
+            "condiment",
+            "coconut",
+            "tamarind",
+            "make-ahead"
+          ],
+          "word_count": 2764,
+          "headings": [
+            "1. Coconut Chutney",
+            "2. Tomato Chutney",
+            "3. Sweet Tamarind Chutney",
+            "4. Mint-Coriander Chutney",
+            "5. Garlic Pickle",
+            "6. Quick Lemon Pickle",
+            "7. Peanut Chutney",
+            "8. Onion Chutney",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-regional-curries",
+          "title": "Regional Indian Curries",
+          "week": 27,
+          "order": 28,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight dishes from Indian home kitchens: dum aloo, malai kofta, methi matar malai, dahi baingan, mushroom masala, aloo posto, fish curry and pan tikka masala.",
+          "tags": [
+            "indian",
+            "curry",
+            "regional",
+            "paneer",
+            "mushroom",
+            "fish",
+            "chicken"
+          ],
+          "word_count": 3108,
+          "headings": [
+            "1. Dum Aloo",
+            "2. Malai Kofta",
+            "3. Methi Matar Malai",
+            "4. Dahi Baingan",
+            "5. Mushroom Masala",
+            "6. Aloo Posto",
+            "7. Simple Fish Curry",
+            "8. Pan Tikka Masala",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-festival-sweets",
+          "title": "Festival Sweets",
+          "week": 28,
+          "order": 29,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight celebratory mithai made with milk powder, besan, curd, rice, cashews, coconut and almonds: gulab jamun, barfi, shrikhand, phirni, katli, halwa and panjiri.",
+          "tags": [
+            "indian",
+            "dessert",
+            "mithai",
+            "festival",
+            "milk",
+            "nuts",
+            "make-ahead"
+          ],
+          "word_count": 2799,
+          "headings": [
+            "1. Gulab Jamun (from milk powder)",
+            "2. Besan Barfi",
+            "3. Shrikhand",
+            "4. Phirni",
+            "5. Kaju Katli",
+            "6. Coconut Barfi",
+            "7. Badam Halwa",
+            "8. Panjiri",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "indian-lunchboxes-and-leftovers",
+          "title": "Lunchboxes & Leftovers",
+          "week": 29,
+          "order": 30,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight second-life meals: roti rolls, dal toast, khichdi cutlets, rice balls, paneer wraps, egg rice parcels, aloo chaat sandwiches and pulao cakes.",
+          "tags": [
+            "indian",
+            "leftovers",
+            "lunchbox",
+            "roti",
+            "rice",
+            "quick",
+            "zero-waste"
+          ],
+          "word_count": 2663,
+          "headings": [
+            "1. Roti Roll",
+            "2. Dal Toast",
+            "3. Khichdi Cutlets",
+            "4. Rice Balls",
+            "5. Paneer & Chutney Wrap",
+            "6. Egg Rice Parcel",
+            "7. Aloo Chaat Sandwich",
+            "8. Pulao Cakes",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "asian-home-favourites",
+          "title": "Asian Home Favourites",
+          "week": 30,
+          "order": 31,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight pantry-friendly Asian dishes: egg drop soup, vegetable chow mein, cabbage pancakes, sesame noodles, chilli chickpeas, ginger chicken congee, green beans and simple dumplings.",
+          "tags": [
+            "asian",
+            "noodles",
+            "soup",
+            "cabbage",
+            "chickpeas",
+            "dumplings",
+            "soy-sauce"
+          ],
+          "word_count": 2734,
+          "headings": [
+            "1. Egg Drop Soup",
+            "2. Vegetable Chow Mein",
+            "3. Cabbage Pancakes",
+            "4. Sesame Noodles",
+            "5. Chilli Chickpeas",
+            "6. Ginger Chicken Congee",
+            "7. Stir-Fried Green Beans",
+            "8. Simple Vegetable Dumplings",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "middle-eastern-and-mediterranean",
+          "title": "Middle Eastern & Mediterranean",
+          "week": 31,
+          "order": 32,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight simple dishes from the eastern Mediterranean: falafel, mujaddara, tabbouleh-style couscous, tzatziki, lentil salad, spiced flatbread, lemon chickpeas and tuna-bean salad.",
+          "tags": [
+            "mediterranean",
+            "middle-eastern",
+            "chickpeas",
+            "lentils",
+            "couscous",
+            "yoghurt",
+            "lemon"
+          ],
+          "word_count": 2688,
+          "headings": [
+            "1. Pantry Falafel",
+            "2. Mujaddara",
+            "3. Tabbouleh-Style Couscous Salad",
+            "4. Tzatziki",
+            "5. Mediterranean Lentil Salad",
+            "6. Za'atar-Style Yoghurt Flatbread",
+            "7. Lemon Garlic Chickpeas",
+            "8. Tuna & White Bean Salad",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "european-comfort-food",
+          "title": "European Comfort Food",
+          "week": 32,
+          "order": 33,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight cosy one-pan meals: ratatouille, potato cheese cakes, chicken paprikash, stuffed cabbage rolls, mushroom soup, pan gratin, fish cakes and macaroni tomato soup.",
+          "tags": [
+            "european",
+            "comfort",
+            "potato",
+            "mushroom",
+            "cabbage",
+            "chicken",
+            "one-pan"
+          ],
+          "word_count": 2785,
+          "headings": [
+            "1. Ratatouille-Style Stew",
+            "2. Potato Cheese Cakes",
+            "3. Chicken Paprikash",
+            "4. Stuffed Cabbage Rolls",
+            "5. Creamy Mushroom Soup",
+            "6. No-Oven Potato Gratin",
+            "7. Tuna & Potato Fish Cakes",
+            "8. Macaroni Tomato Soup",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "easy-baking-and-desserts",
+          "title": "Easy Baking & Desserts",
+          "week": 33,
+          "order": 34,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight forgiving bakes: banana bread, brownies, oatmeal cookies, sponge cake, fruit crumble, baked custard, soda bread and carrot-cake muffins.",
+          "tags": [
+            "baking",
+            "dessert",
+            "cake",
+            "cookies",
+            "banana",
+            "oven",
+            "muffins"
+          ],
+          "word_count": 2894,
+          "headings": [
+            "1. Banana Bread",
+            "2. One-Bowl Brownies",
+            "3. Oatmeal Raisin Cookies",
+            "4. Simple Sponge Cake",
+            "5. Fruit Crumble",
+            "6. Baked Custard",
+            "7. No-Yeast Soda Bread",
+            "8. Carrot Cake Muffins",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "sauces-stocks-and-condiments",
+          "title": "Sauces, Stocks & Condiments",
+          "week": 34,
+          "order": 35,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight jars and bases that make other recipes better: vegetable stock, tomato sauce, garlic butter, herb yoghurt, quick mayonnaise, cheese sauce, chilli oil and breadcrumbs.",
+          "tags": [
+            "sauce",
+            "stock",
+            "condiment",
+            "make-ahead",
+            "pantry",
+            "base-recipe",
+            "freezer"
+          ],
+          "word_count": 2688,
+          "headings": [
+            "1. Quick Vegetable Stock",
+            "2. All-Purpose Tomato Sauce",
+            "3. Garlic Butter",
+            "4. Yoghurt Herb Sauce",
+            "5. Quick Mayonnaise",
+            "6. Cheese Sauce",
+            "7. Chilli Oil",
+            "8. Toasted Breadcrumbs",
+            "9. Self-check",
+            "10. Cheat sheet"
+          ]
+        },
+        {
+          "track": "recipes",
+          "slug": "twenty-minute-dinners",
+          "title": "20-Minute Dinners",
+          "week": 35,
+          "order": 36,
+          "type": "module",
+          "hours": 1,
+          "summary": "Eight emergency meals: rava pizza, chickpea quesadillas, egg-chickpea skillet, paneer rice bowl, potato egg hash, tomato egg curry, cheesy bread bake and lemon garlic pasta.",
+          "tags": [
+            "quick",
+            "dinner",
+            "20-minute",
+            "eggs",
+            "paneer",
+            "chickpeas",
+            "emergency"
+          ],
+          "word_count": 2658,
+          "headings": [
+            "1. Rava Pizza",
+            "2. Chickpea Quesadilla",
+            "3. Egg & Chickpea Skillet",
+            "4. Paneer Rice Bowl",
+            "5. Potato & Egg Hash",
+            "6. Tomato Egg Curry",
+            "7. Cheesy Bread Bake",
+            "8. Lemon Garlic Pasta",
+            "9. Self-check",
+            "10. Cheat sheet"
           ]
         }
       ]

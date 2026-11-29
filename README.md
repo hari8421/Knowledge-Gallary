@@ -1,6 +1,6 @@
 # DevPaths
 
-Eight complete, project-first learning paths, delivered as browsable markdown.
+Nine complete, project-first collections — eight developer paths and one pantry-first recipe book — delivered as browsable markdown.
 
 | Folder | What it is |
 | --- | --- |
@@ -12,10 +12,11 @@ Eight complete, project-first learning paths, delivered as browsable markdown.
 | [`model-fine-tuning-path/`](./model-fine-tuning-path) | **Fine-Tuning** — 3–4 weeks. Turn a downloaded model into your own: datasets, LoRA/QLoRA, first training run, honest evaluation, GGUF in LM Studio. |
 | [`training-from-scratch-path/`](./training-from-scratch-path) | **Train From Scratch** — 3–4 weeks. Build a transformer with your own hands: tokenizer, attention, training loop, SFT. |
 | [`retrieval-augmented-generation-path/`](./retrieval-augmented-generation-path) | **RAG Engineering** — 3–4 weeks. Make a model answer from your own documents, with citations, hybrid retrieval, and a measured eval suite. |
+| [`recipe-book-path/`](./recipe-book-path) | **Everyday Recipe Book** — cook anytime. 37 collections and 200+ Indian and world dishes built from pantry staples, with substitutions, doneness cues and cook-alongs. |
 
-96,000+ words across 55 modules, 414 runnable code blocks, and a **practical section in
+163,000+ words across 92 modules, 414 runnable code blocks, and a **practical section in
 every single module**: a hands-on lab, a set of debugging drills, a deliverable to push to
-GitHub, and a self-check.
+GitHub, and a self-check. The recipe book alone holds 37 collections with more than 200 dishes.
 
 ---
 
@@ -26,12 +27,12 @@ GitHub, and a self-check.
 | Content | Markdown files with YAML frontmatter (the source of truth) |
 | Backend | Python 3.10+ · FastAPI · Uvicorn · PyYAML · markdown-it-py |
 | Frontend | TypeScript · React 18 · Vite 5 · Tailwind CSS 3 · marked + DOMPurify |
-| Data | None — all 55 modules ship in the repository |
+| Data | None — all 92 modules ship in the repository |
 
 The frontend prefers the live FastAPI API when it is running and falls back to a bundled
 snapshot, so the site works even with no backend up. The snapshot is split in two —
 `curriculum.json` (metadata, eager) and `modules.json` (module bodies, loaded on demand) —
-so the initial bundle stays around 91 kB gzipped.
+so the initial bundle stays around 104 kB gzipped.
 
 ---
 
@@ -46,6 +47,7 @@ system-design-path/           # markdown — System Design path
 model-fine-tuning-path/                # markdown — fine-tuning an existing model
 retrieval-augmented-generation-path/   # markdown — RAG engineering
 training-from-scratch-path/            # markdown — training a model from scratch
+recipe-book-path/                      # markdown — Indian and world pantry recipes
 api/
   main.py                     # FastAPI: parses the markdown, serves tracks/modules/search
   export_content.py           # regenerates the bundled JSON snapshots
@@ -104,7 +106,7 @@ bun run smoke            # render every module through the markdown pipeline
 | `GET /api/search?q=…` | Ranked matches across titles, summaries, tags, headings |
 | `GET /api/docs` | Interactive OpenAPI docs |
 
-`track` is `ai`, `java`, `spring`, `claude`, `system`, `finetune`, `scratch`, or `rag`.
+`track` is `ai`, `java`, `spring`, `claude`, `system`, `finetune`, `scratch`, `rag`, or `recipes`.
 
 ---
 

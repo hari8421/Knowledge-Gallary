@@ -1,6 +1,6 @@
 """DevPaths content API.
 
-Serves the two learning-path markdown folders as a browsable curriculum:
+Serves the learning-path markdown folders as a browsable curriculum:
 
     GET /api/tracks            -> both tracks with their week/module outline
     GET /api/manifest          -> every module's metadata (no body text)
@@ -91,6 +91,14 @@ TRACKS: dict[str, dict[str, str]] = {
         "accent": "cyan",
         "icon": "search",
         "duration": "3–4 weeks",
+    },
+    "recipes": {
+        "title": "Everyday Recipe Book",
+        "directory": "recipe-book-path",
+        "tagline": "Simple Indian and world dishes made from what is already in your kitchen",
+        "accent": "emerald",
+        "icon": "chef-hat",
+        "duration": "cook anytime",
     },
 }
 

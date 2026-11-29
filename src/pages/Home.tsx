@@ -18,7 +18,7 @@ export default function Home({ completed, total }: { completed: number; total: n
         <div className="grid-lines absolute inset-0 opacity-70" />
         <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate-500">
-            Eight intensive tracks · project-first · practice in every section
+            Nine collections · project-first · practice in every section
           </p>
 
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl">
@@ -42,14 +42,20 @@ export default function Home({ completed, total }: { completed: number; total: n
             <span className="bg-gradient-to-r from-rose-300 to-rose-500 bg-clip-text text-transparent">
               system designer
             </span>
+            , or{' '}
+            <span className="bg-gradient-to-r from-emerald-300 to-emerald-500 bg-clip-text text-transparent">
+              cook dinner from scratch
+            </span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-            Not a link list. Eight opinionated, week-by-week curricula where every module
-            ends in a <span className="text-slate-200">lab</span>, a{' '}
-            <span className="text-slate-200">shipped deliverable</span>, and a{' '}
-            <span className="text-slate-200">self-check</span> — with real code, real
-            failure modes, and the practical knowledge employers actually test.
+            Not a link list. Nine opinionated collections — week-by-week developer curricula and
+            a pantry-first recipe book — where every module ends in a{' '}
+            <span className="text-slate-200">lab</span> or a{' '}
+            <span className="text-slate-200">cook-along</span>, a{' '}
+            <span className="text-slate-200">deliverable</span>, and a{' '}
+            <span className="text-slate-200">self-check</span> — with real code, real failure
+            modes, and practical knowledge you can use tonight.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -90,14 +96,15 @@ export default function Home({ completed, total }: { completed: number; total: n
           Pick your direction
         </h2>
         <p className="mt-2 max-w-2xl text-slate-400">
-          Each track is a complete, ordered curriculum with a project ladder that ends in
-          portfolio work.
+          Each track is a complete, ordered curriculum with a project ladder — portfolio work
+          for the developer paths, cook-alongs for the recipe book.
         </p>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
           {tracks.map((track) => {
             const accent = accentFor(track.id)
             const weeks = track.modules.filter((m) => m.type === 'module').length
+            const unit = track.id === 'recipes' ? 'parts' : 'weeks'
             return (
               <Link
                 key={track.id}
@@ -137,7 +144,7 @@ export default function Home({ completed, total }: { completed: number; total: n
                     className={`mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs ${accent.text}`}
                   >
                     <span className="font-mono">
-                      {weeks} weeks · {track.total_hours}h guided
+                      {weeks} {unit} · {track.total_hours}h guided
                     </span>
                     <span className="font-semibold">Open track →</span>
                   </div>

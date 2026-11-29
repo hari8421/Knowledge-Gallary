@@ -89,7 +89,7 @@ export default function TrackPage() {
                     <div className="flex items-center justify-between gap-2">
                       <span className={`font-mono text-[11px] font-semibold ${accent.text}`}>
                         {module.type === 'module'
-                          ? `WEEK ${module.week}`
+                          ? `${track === 'recipes' ? 'PART' : 'WEEK'} ${module.week}`
                           : module.type.toUpperCase()}
                       </span>
                       <span
