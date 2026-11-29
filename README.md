@@ -15,7 +15,7 @@ Ten complete, project-first collections — nine technical paths and one pantry-
 | [`RAG Engineering/`](./RAG%20Engineering) | **RAG Engineering** — 3–4 weeks. Make a model answer from your own documents, with citations, hybrid retrieval, and a measured eval suite. |
 | [`Everyday Recipe Book/`](./Everyday%20Recipe%20Book) | **Everyday Recipe Book** — cook anytime. 37 collections and 200+ Indian and world dishes built from pantry staples, with substitutions, doneness cues and cook-alongs. |
 
-211,000+ words across 105 modules, 584 runnable code blocks, and a **practical section in
+216,000+ words across 105 modules, 584 runnable code blocks, and a **practical section in
 every single module**: a hands-on lab, a set of debugging drills, a deliverable to push to
 GitHub, and a self-check. The recipe book alone holds 37 collections with more than 200 dishes.
 

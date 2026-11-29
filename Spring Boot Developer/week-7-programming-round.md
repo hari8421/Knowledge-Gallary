@@ -12,36 +12,53 @@ tags: ["interview", "programming-round", "dsa", "java", "backend", "coding", "co
 # Week 7 — Programming Round
 
 **Goal by Friday:** solve backend-flavoured coding problems in Java under interview conditions —
-state the invariant, test the ugly edge cases, derive the complexity, and write code that
-actually compiles. In this round, the framework will not rescue a bad algorithm.
+state the invariant (a rule that stays true at every step), test the ugly edge cases, work out the
+cost, and write code that actually compiles. In this round, the framework will not rescue a bad algorithm.
 
 ---
 
 ## 1. What a backend programming round actually tests
 
-A Spring Boot developer's coding round usually looks deceptively small. The problem is
-phrased as a product story — "our rate limiter is complaining", "the audit feed has
-duplicates", "the deploy graph sometimes hangs" — but the interviewer is scoring three
-things that have nothing to do with annotations.
+A Spring Boot coding round often starts with a small-looking story. "Our rate limiter (a guard
+that caps requests per key) is complaining." "The audit feed has duplicates." "The deploy graph
+(a map of who depends on whom) sometimes hangs." The interviewer is really scoring three things.
+None of them involve Spring annotations (labels that configure the framework).
 
-**1. Correctness under edge cases.** Empty input, one element, all elements identical,
-duplicates, ties, and overflow are where most candidates lose the round. A solution that
-works on the happy-path example but returns a wrong answer for an empty list is not a
+**1. Correctness under edge cases.** Empty input, one item, identical items, duplicates, ties,
+and huge numbers are where most people slip. Code that only works on the sample is not a
 solution. Say what happens at the boundary before you are asked.
 
-**2. Complexity reasoning.** You must be able to say the input size out loud, name the
-naive bound, and explain exactly which data structure removes the repeated work. An
-interviewer who hears "HashMaps are fast" has learned nothing; one who hears "this removes
-the inner loop, so we go from quadratic to linear" has learned that you can reason.
+**2. Complexity reasoning.** Big-O notation (a way to say how work grows as input grows) matters
+here. O(n) means the work grows with the number of items — twice the data, about twice the work.
+O(log n) means each step roughly halves the work. O(n²) means doubling the data can roughly
+quadruple the work. O(1) means the work stays flat as data grows. Start with the slow, obvious
+approach. Then name the thing that removes the repeated work. A hash map (a lookup by key in one
+step) lets me find an id without scanning every row. "I removed the inner loop" teaches me more
+than "hash maps are fast."
 
 **3. Translating a vague requirement into a precise algorithm.** "Max requests in the last
-minute" is not an algorithm. You must decide whether the window is inclusive at both ends,
-whether timestamps are sorted, whether ties have a deterministic order, and what output
-the caller needs. That precision is the same skill you use when a product owner says
-"deduplicate events".
+minute" is not an algorithm yet. Decide if both ends count. Decide if timestamps arrive sorted.
+Decide how ties break. Decide what the caller gets back. That same care is what you use when a
+product owner says "deduplicate events" (keep one copy of each).
 
-The table below is the pattern library. Recognising the shape is faster than memorising
-solutions.
+The table below is the pattern library. Recognising the shape is faster than memorising code.
+
+The table uses a few special words, so here they are in everyday terms. Counting people in a
+shop over the last minute is a sliding window (a moving slice of sorted data). Taking the
+shortest queue first is a min-heap (a list that keeps its smallest item at the front). Finding a
+file by name instead of reading every file is the hash map idea from above. A phone book you open
+letter by letter is a trie (a tree of letters). A till that remembers each day's total is a
+prefix sum (saved running totals). Two markers moving along a shelf are two pointers (two
+indexes on a sorted list).
+
+Filling in a score sheet one row at a time is dynamic programming (reusing smaller answers). A
+doorman counting arrivals and departures is a sweep (walking events in time order). Following
+"depends on" notes until one points back is cycle detection in a graph (a set of things joined by
+links). A yes/no question like "does this fit?" is a predicate (a test). Halving the guess range
+after each answer is binary search on an answer. Picking the first free table is a greedy choice
+(best option right now). Sticky notes marked unseen, visiting, and done are colour states (labels
+for where a walk has been). Latency (how long a call took) is what you rank when you look for slow
+calls.
 
 | Backend scenario | Algorithmic pattern | Precision question to ask |
 | --- | --- | --- |
@@ -57,8 +74,8 @@ solutions.
 | Pairs whose latency differs by exactly D | Sorting plus two pointers | Are duplicate values separate pairs? |
 | Choose non-adjacent jobs for maximum profit | Dynamic programming | Is adjacency linear or circular? |
 
-The next table is the edge-case checklist. Use it after you finish coding, not before you
-start — but never skip it.
+The next table is the edge-case checklist. Use it after you finish coding, not before you start —
+but never skip it.
 
 | Edge case | What the interviewer is looking for |
 | --- | --- |
@@ -71,10 +88,31 @@ start — but never skip it.
 
 ---
 
+## Plain-English glossary
+
+- **Invariant** — A rule that stays true at every step of a solution.
+- **Big-O notation** — A way to say how the work grows when the input grows.
+- **Sliding window** — A moving slice of data that shifts forward one item at a time.
+- **Hash map** — A structure that finds a value by its key in one step on average.
+- **Min-heap** — A list that always keeps its smallest item at the front.
+- **Sweep line** — A walk through events in time order, counting what changes.
+- **Half-open interval** — A range that includes its start but not its end, written `[start, end)`.
+- **Graph** — A set of things joined by links, such as services that depend on each other.
+- **DFS (depth-first search)** — Walking one path as far as it goes before backing up.
+- **Back edge** — A link back to something still on the current path; it means a cycle.
+- **Topological sort** — An order where each item comes after everything it depends on.
+- **Monotonic** — Always moving one way; once a test turns true, it stays true.
+- **Binary search on answer** — Guessing a value and halving the search range each round.
+- **Trie** — A tree of characters with one letter per level.
+- **Prefix sum** — A saved running total that answers range sums with one subtraction.
+- **Dynamic programming (DP)** — Solving a big problem by reusing answers to smaller ones.
+
+---
+
 ## 2. A repeatable talk-track for coding problems
 
-Use the same seven beats every time. It converts panic into a predictable routine and gives
-the interviewer a window into your thinking.
+Use the same seven beats every time. It turns panic into a routine and shows the interviewer
+how you think.
 
 ```text
 1. Restate the problem in one sentence and name the expected output type.
@@ -87,16 +125,18 @@ the interviewer a window into your thinking.
 ```
 
 A useful sentence to keep in your head: **the framework will not rescue a bad algorithm**.
-No auto-configuration, index, or cache fixes a quadratic loop over two million events.
-Write the algorithm as if it will run in a plain Java service with no safety net.
+No config file, index, or cache fixes a double loop (a loop inside a loop) over two million
+events. Write the code as if it runs in a plain Java service with no safety net.
 
-When you are stuck, go back to step 3. Concretely writing the brute force usually reveals
-which comparison is repeated, and that repeated comparison is the thing a set, map, heap,
-or sorted order can remove.
+If you get stuck, go back to beat 3. Write the slow version first. It shows which comparison you
+keep repeating. A set, map, heap, or sorted list can usually remove that repetition.
 
 ---
 
 ## 3. Pattern → complexity → production failure mode
+
+This table links each pattern to its cost and to the bug it causes with large or hostile input.
+Read the last column before you finish a problem, not after the interview.
 
 | Pattern | Typical time | Failure mode when input is large or malicious |
 | --- | --- | --- |
@@ -116,8 +156,8 @@ or sorted order can remove.
 
 ## 4. Problems
 
-Work these in order the first time. The set deliberately mixes "pure" DSA with the shapes
-Java backend interviewers actually set.
+Work these in order the first time. The set mixes pure algorithm practice with the shapes Java
+backend interviewers actually set.
 
 | # | Problem | Primary pattern | Escalation shown |
 | --- | --- | --- | --- |
@@ -136,18 +176,20 @@ Java backend interviewers actually set.
 
 ### P1. Maximum requests in a rolling time window
 
-**Problem.** Given the request timestamps for one API key, already sorted ascending, return
-the maximum number of requests that fall inside any rolling window of `windowSeconds`.
-This is the number a rate limiter would compare with its configured quota.
+**Problem.** You get the request times for one API key, already sorted from oldest to newest.
+Return the biggest number of requests inside any rolling window of `windowSeconds`. A rate
+limiter compares this number with its quota.
 
 **Constraints.** `0 <= timestamps.length <= 200_000`; timestamps are non-decreasing epoch
 seconds in `[0, 10^15]`; `windowSeconds > 0`.
 
-**Say this out loud.** "I keep a left pointer so that the half-open idea does not confuse
-me. The invariant is: the range from left to right always fits in the window. After adding a
-new rightmost timestamp I shrink from the left until the invariant is restored, then I
-measure the range. Two timestamps exactly `windowSeconds` apart belong to the same window
-under an inclusive rule, so I shrink only on strictly greater than."
+**In short:** Like counting people in the last minute, add each new request and drop the ones that aged out. That moving slice is a sliding window (a range that shifts forward).
+
+**Say this out loud.** "I use a left marker and a right marker. The rule I keep is that every
+time between them fits in the window. I take one new request at a time. If the oldest request is
+now too far away, I move the left marker up. When the rule holds again, I count what is inside.
+Two requests exactly `windowSeconds` apart still count as inside, so I drop only when the gap is
+strictly bigger."
 
 ```java
 import java.util.*;
@@ -186,33 +228,34 @@ public final class RollingWindow {
 }
 ```
 
-**Complexity.** O(n) time and O(1) extra space. Each pointer moves forward at most n times.
-The escalation version is O(n²) worst case and times out on a full log.
+**Complexity.** Here n is the number of timestamps. O(n) time means twice the data is about
+twice the work. O(1) extra space means we use the same few variables either way. Each marker only
+moves forward, at most n times. The slow version is O(n²) — double the data, about four times the
+work — and times out on a full log.
 
-**Trap.** Storing epoch milliseconds in an `int` overflows and produces negative
-differences. Using `>=` instead of `>` changes the answer at the exact boundary. Assuming
-the array is sorted when the caller sends an unordered event dump gives a silently wrong
-result — sort first and charge O(n log n), or reject the input.
+**Trap.** Epoch values do not fit in an `int`, so the difference can go negative. Using `>=`
+instead of `>` changes the answer at the exact boundary. If the caller sends an unordered dump,
+sorting first adds O(n log n) time; otherwise reject the input.
 
-**Interviewer follow-up.** "What if timestamps arrive as an unbounded stream?" Answer: keep
-a deque of timestamps in the window, pop from the front while the oldest is outside the
-window, and amortise O(1) per arrival. "What if there are many API keys?" Use a map from key
-to deque.
+**Interviewer follow-up.** "What if requests stream in forever?" Keep a deque (a list you can
+push and pop at both ends) of times still in the window. Drop the oldest while it is outside.
+That costs O(1) on average per arrival. Many API keys? Use a map from key to deque.
 
 ### P2. Deduplicate events by id, keeping the latest timestamp
 
-**Problem.** An event feed contains duplicate deliveries. Keep one event per `id` — the one
-with the greatest `timestamp` — and return the survivors in the order each `id` first
-appeared in the feed.
+**Problem.** An event feed delivers the same event more than once. Keep one event per `id`, the
+one with the biggest `timestamp`. Return the survivors in the order each `id` first appeared.
 
 **Constraints.** `0 <= events.size() <= 500_000`; ids are non-null strings; timestamps are
 non-negative `long`; if two events for one id share the same timestamp, keep the first one
 seen.
 
-**Say this out loud.** "A `LinkedHashMap` gives me both things I need: O(1) lookup by id and
-insertion-order iteration. Updating an existing key does not move it, so first-appearance
-order survives. I only replace the stored event when the new timestamp is strictly greater,
-which settles ties deterministically."
+**In short:** Keep the newest note per name, but leave it in the spot where that name first arrived. A LinkedHashMap (a map that remembers insertion order) does both jobs.
+
+**Say this out loud.** "I use a `LinkedHashMap` because it gives me two things. I can find an id
+in one step, and it remembers the order keys were first added. Replacing a value does not move
+the key. So first-appearance order stays intact. I replace an event only when the new timestamp
+is strictly bigger. That makes ties predictable: first seen wins."
 
 ```java
 import java.util.*;
@@ -239,31 +282,33 @@ public final class EventDeduper {
 }
 ```
 
-**Complexity.** O(n) average time and O(u) space, where u is the number of unique ids.
+**Complexity.** O(n) average time and O(u) space, where n is the event count and u is the number
+of unique ids. "Average" means the hash map is fast unless many keys land in the same slot.
 
-**Trap.** A plain `HashMap` loses the required order; a `TreeMap` sorts by id and changes
-semantics again. Repeatedly calling `remove` then `put` to "refresh" a key moves it to the
-end, which is last-update order, not first-appearance order. Unbounded feeds also need a
-retention policy or the map becomes a memory leak.
+**Trap.** A plain `HashMap` forgets the order. A `TreeMap` sorts by id and changes the order
+again. Remove-then-put moves a key to the end, which gives last-update order, not
+first-appearance order. A feed that never ends also needs a retention rule (a limit on how long
+old data is kept) or memory grows forever.
 
-**Interviewer follow-up.** "What if the feed is Kafka and duplicates can arrive after the
-window has closed?" Discuss idempotent consumers, a durable store keyed by id, and the
-difference between "latest by producer timestamp" and "latest by arrival time".
+**Interviewer follow-up.** "What if this is Kafka and late duplicates arrive after the window
+closes?" Talk about idempotent consumers (handling the same event twice has the same effect as
+once), a store keyed by id, and the difference between producer time and arrival time.
 
 ### P3. Top K slowest requests
 
-**Problem.** From a list of completed requests with `id` and `latencyMs`, return the K
-slowest requests, ordered from slowest to fastest. Break latency ties by smaller id first.
-This mirrors a dashboard widget that shows the ten worst calls without sorting the whole
-trace store.
+**Problem.** From finished requests with an `id` and `latencyMs`, return the K slowest, from
+slowest to fastest. Break equal latencies by smaller id first. This is the "ten worst calls" box
+on a dashboard; we do not want to sort the whole trace store (the full log of calls).
 
 **Constraints.** `0 <= requests.size() <= 1_000_000`; `1 <= K <= 100`; latency is a
 non-negative `long`.
 
-**Say this out loud.** "I keep a min-heap of at most K elements. The root is the smallest of
-the current top K, so it is exactly the element I can evict when a slower request arrives.
-That gives O(n log K). I add a secondary comparator key so equal latencies do not produce
-nondeterministic output."
+**In short:** Picture a shelf holding only the K slowest calls; the least slow one on that shelf is the first to go. A min-heap of size K (a list that keeps its smallest item at the front) is that shelf.
+
+**Say this out loud.** "I keep at most K requests. The smallest latency in that group is the one
+I can drop when a slower request shows up. A min-heap gives me that item right away. I compare
+latency first, then id, so equal times still have a fixed order. At the end I sort only those K
+results."
 
 ```java
 import java.util.*;
@@ -299,32 +344,33 @@ public final class TopSlowRequests {
 }
 ```
 
-**Complexity.** O(n log K) time and O(K) space. With K fixed at 10, this is close to linear
-in practice.
+**Complexity.** O(n log K) time and O(K) space. O(log K) means each heap step roughly halves the
+work. With K fixed at 10, this feels almost linear (growth in step with the input).
 
-**Trap.** Using a max-heap of size K keeps the K *fastest* elements, not the slowest.
-Sorting everything is O(n log n) and materialises a million objects. Latency ties with no
-secondary key make results differ between JVM runs, which turns a dashboard test into a
-flaky test.
+**Trap.** A max-heap of size K keeps the K fastest calls, the opposite of what we want. Sorting
+everything costs O(n log n) and holds a million objects in memory. Equal latencies with no second
+sort key make the output change between runs, which breaks tests.
 
-**Interviewer follow-up.** "What if you need the top K per endpoint?" Keep a map from
-endpoint to heap, and bound the number of endpoints. "What if you need the exact p99?" Heap
-of size K is not enough; use a histogram, t-digest, or a quantile sketch.
+**Interviewer follow-up.** "Top K per endpoint?" Keep one heap per endpoint and cap the number of
+endpoints. "Exact p99 (the latency 99% of calls stay under)?" A heap of K is not enough; use a
+histogram (counts in buckets) or a quantile sketch (an approximate summary).
 
 ### P4. Merge maintenance windows and count required rooms
 
-**Problem.** Maintenance windows are half-open intervals `[start, end)`. Produce the union
-of overlapping windows, and separately compute the minimum number of rooms needed so no two
-concurrent windows share a room. A window ending at time t does not overlap one starting at
-time t.
+**Problem.** Maintenance windows are half-open intervals `[start, end)` (the start counts, the
+end does not). Merge any windows that overlap. Separately, find the fewest rooms needed so no two
+windows in the same room overlap. A window ending at t does not overlap one starting at t.
 
 **Constraints.** `0 <= windows.size() <= 200_000`; times are non-negative `long`; each
 window satisfies `end > start`.
 
-**Say this out loud.** "Sort by start, then fold: if the next start is at most the current
-end, extend the current end with `max`; otherwise close the current window. For rooms I use
-a sweep with two events per window, and I sort an end event before a start event at the same
-instant, which encodes the half-open rule."
+**In short:** Like gluing overlapping strips of tape into one long strip, then counting how many strips cover the busiest moment. Sorting by start plus a sweep (a walk through events in time order) does both jobs.
+
+**Say this out loud.** "I sort the windows by start time. Then I walk them in order. If the next
+start is at or before the current end, I stretch the current window. Otherwise I start a new one.
+For rooms, I turn each window into two events: one start and one end. At the same time, I count
+the end before the start, because a room freed at t can be reused at t. The highest count I see
+is the room total."
 
 ```java
 import java.util.*;
@@ -388,31 +434,33 @@ public final class MaintenanceWindows {
 }
 ```
 
-**Complexity.** O(n log n) time for sorting, O(n) space. The fold and sweep are each O(n).
+**Complexity.** O(n log n) time to sort and O(n) space. The merge walk and the room walk each
+take O(n). O(n log n) is sorting-sized work: each item takes a small number of comparisons.
 
-**Trap.** Using `w.start() < end` treats touching windows as separate, which is wrong for
-half-open intervals. Sorting events with start before end at equal times over-counts rooms
-by one. The naive alternative — comparing every pair — is O(n²) and also counts concurrency
-incorrectly because it never tracks the running maximum.
+**Trap.** Using `<` instead of `<=` splits windows that merely touch. Counting starts before
+ends at the same instant adds one room too many. Comparing every pair is O(n²) and still misses
+the peak count, because it never keeps a running total.
 
-**Interviewer follow-up.** "What if each team needs its own room pool?" Group by team and run
-the sweep per group, then sum the peaks only if pools are independent. "What if windows are
-recurring?" Expansion can explode; store recurrence rules and sweep over a bounded horizon.
+**Interviewer follow-up.** "Each team needs its own room pool?" Group by team, sweep each group,
+then add peaks only if pools are separate. "Windows repeat every week?" Expanding them can
+explode; store the repeat rule and sweep only a fixed horizon (a bounded stretch of time).
 
 ### P5. Detect a circular service dependency and return one cycle
 
-**Problem.** Deployments are described as dependency pairs `["A", "B"]` meaning "A depends
-on B". Detect whether the graph contains a cycle and, if so, return one cycle path with the
-first service repeated at the end. This is the algorithm behind a circular-bean or
-circular-service-dependency error.
+**Problem.** Deployments come as pairs like `["A", "B"]`, meaning A depends on B. Find out if the
+graph (a set of services joined by dependency links) has a cycle (a path that leads back to
+itself). If it does, return one cycle with the first service repeated at the end. This is the idea
+behind a circular-bean startup error.
 
 **Constraints.** `0 <= edges.size() <= 200_000`; service names are non-null strings;
 self-loops and duplicate edges are allowed.
 
-**Say this out loud.** "I use three colours: white for unseen, grey for on the current DFS
-stack, and black for finished. A grey neighbour is a back edge, which is a cycle. I keep a
-stack and a position map so I can slice out exactly the cycle path instead of just saying
-'cycle found'."
+**In short:** Like following "who depends on whom" notes until one note points back to someone you are already following. A depth-first search (walking one path as far as it goes before backing up) with colour labels spots the loop and prints the path.
+
+**Say this out loud.** "I give every service a colour. White means I have not seen it. Grey means
+it is on the path I am walking right now. Black means I am done with it. A grey neighbour means
+the path loops back on itself. I keep the current path in a list, so when that happens I can cut
+out just the loop and repeat the first name at the end."
 
 ```java
 import java.util.*;
@@ -480,31 +528,34 @@ public final class DependencyCycles {
 }
 ```
 
-**Complexity.** O(V + E) time and O(V + E) space. `LinkedHashSet` adjacency deduplicates
-edges in O(1) each and keeps traversal deterministic.
+**Complexity.** O(V + E) time and O(V + E) space. V is the number of services and E is the number
+of links. The neighbour lists (`LinkedHashSet` adjacency) drop duplicate links in one step on
+average and keep the walk predictable.
 
-**Trap.** A boolean "visited" array cannot distinguish a back edge from a cross edge, so it
-misses cycles. Duplicate edges are not cycles by themselves. A recursive DFS on a 100,000
-service chain can throw `StackOverflowError`, which in production looks like a startup
-failure rather than a clean validation message.
+**Trap.** A simple visited flag cannot tell a back edge (a link to the current path) from a link
+to a finished service, so it misses cycles. Duplicate edges alone are not cycles. A recursive
+walk down 100,000 services can blow the call stack, which looks like a startup crash rather than
+a tidy validation error.
 
-**Interviewer follow-up.** "Return all cycles?" That is a different problem — use strongly
-connected components (Tarjan) and enumerate within each component. "Need a valid deploy
-order instead?" Run Kahn's topological sort; if the output has fewer than V nodes, a cycle
-exists.
+**Interviewer follow-up.** "Return all cycles?" That is a bigger problem; find strongly connected
+groups (clusters where every service can reach every other) and search inside each. "Need a valid
+deploy order instead?" Run a topological sort (an order where each service comes after its
+dependencies); if the result misses services, a cycle exists.
 
 ### P6. Smallest page size for a bounded number of pages
 
-**Problem.** A records endpoint must serve `recordCount` rows in at most `maxPages` pages.
-Find the smallest page size that satisfies that limit. Page size is the number of rows per
-page. This is a classic "find the minimum viable setting" binary-search-on-answer problem.
+**Problem.** A records endpoint must serve `recordCount` rows in at most `maxPages` pages. Find
+the smallest page size (rows per page) that does it. This is a "smallest setting that works"
+problem.
 
 **Constraints.** `0 <= recordCount <= 2_000_000_000`; `1 <= maxPages <= 1_000_000`.
 
-**Say this out loud.** "The predicate 'rows fit in maxPages' is false for small page sizes
-and true from some size onward, so it is monotonic. I binary search the first true value.
-I use `long` for the bound and the midpoint because `low + high` with two large `int` values
-overflows. Ceiling division is `(records + pageSize - 1) / pageSize` in long arithmetic."
+**In short:** Like guessing the smallest box that fits all your files: try a size, check it, and throw away half the range. Binary search on an answer (repeated halving of a guess range) finds it in O(log n) steps.
+
+**Say this out loud.** "Small page sizes need too many pages. From some size onward, every size
+fits. That one-way switch makes binary search safe. I search for the first size that fits. I use
+`long` for the bounds and the middle value, because adding two big `int` values overflows.
+Counting pages needs rounding up, so a partial last page still counts."
 
 ```java
 public final class PageSizer {
@@ -535,32 +586,33 @@ public final class PageSizer {
 }
 ```
 
-**Complexity.** O(log n) time where n is the record count, O(1) space.
+**Complexity.** O(log n) time, where n is the record count, and O(1) space. Each step roughly
+halves the search range, so a billion rows take only a few dozen tries.
 
-**Trap.** `int mid = (low + high) / 2` overflows for large bounds and becomes negative,
-causing an infinite loop or an exception. Using floor division instead of ceiling division
-understates pages by one for partial pages. The predicate stops being monotonic if the API
-adds a fixed per-page overhead in bytes and records have wildly different sizes — then the
-"answer" is about bytes, not rows.
+**Trap.** `int mid = (low + high) / 2` overflows at large bounds and goes negative, which loops
+forever or crashes. Rounding down understates the page count for a partial page. If records have
+very different byte sizes, the test stops being one-way; then you are solving a bytes problem,
+not a rows problem.
 
-**Interviewer follow-up.** "Records have variable sizes?" Build a prefix sum of sizes and
-binary search the starting byte offset, which is the same monotone idea one level deeper.
-"What if pagination is cursor-based?" There is no page count to optimise; the requirement
-changes shape entirely.
+**Interviewer follow-up.** "Records have different sizes?" Build a prefix sum (saved running
+totals) of sizes and binary search the byte offset instead. "Cursor-based pagination?" There is
+no page count to shrink, so the requirement changes shape.
 
 ### P7. Prefix autocomplete with top suggestions
 
-**Problem.** Implement a search-box autocomplete: words are added with a popularity score,
-and `suggest(prefix)` returns up to K words with that prefix, highest score first, with
-lexicographic order as the tie-break.
+**Problem.** Build a search-box autocomplete. Words arrive with a popularity score.
+`suggest(prefix)` (the letters the user typed) returns up to K matches, highest score first.
+Equal scores break by word order (alphabetical order).
 
 **Constraints.** `0 <= words <= 200_000`; word length up to 50; `1 <= K <= 10`; scores are
 non-negative `long`.
 
-**Say this out loud.** "A trie walks the prefix in O(prefix length). If every node keeps a
-min-heap of at most K terms, insertion updates the heap at each visited node and a query
-just reads the heap at the prefix node. I also keep a best-score map per node so re-adding a
-word with a new score does not create duplicate suggestions."
+**In short:** Like a phone book you open letter by letter, with a tiny top-K list hanging off each page. A trie (a tree where each level is one more letter) finds the page; a min-heap of size K keeps the best suggestions.
+
+**Say this out loud.** "I walk the typed letters one at a time through a trie (a tree of letters).
+Each node (a point in the tree) keeps the best K words under it. When I add a word, I update
+those small lists as I pass. A query just reads the list at the last letter. I also store the best
+score per word, so re-adding a word cannot create two copies."
 
 ```java
 import java.util.*;
@@ -633,31 +685,34 @@ public final class AutocompleteTrie {
 }
 ```
 
-**Complexity.** Insert O(L · (log K + K)) because of the bounded heap and duplicate
-removal; query O(P + K log K). Space O(total characters + N · K) worst case.
+**Complexity.** Insertion is O(L · (log K + K)), where L is word length: visit each letter and
+fix the small heap. A query is O(P + K log K), where P is prefix length. Space is O(total
+characters + N · K) at worst, with N the number of words.
 
-**Trap.** Storing every matching word at every node is O(N · L) memory and becomes huge for
-a large corpus. Adding the same word twice without deduplication returns it twice. Using
-`char` indexes breaks emoji and other supplementary Unicode characters; iterate code points
-with `codePoints()` if the search box is international.
+**Trap.** Keeping every matching word at every node uses O(N · L) memory and explodes on a big
+corpus. Adding the same word twice without the score check returns it twice. `char` indexing
+breaks emoji and other multi-character symbols; use code points (whole Unicode characters) if
+the search box is international.
 
-**Interviewer follow-up.** "How do you cap memory?" Bound K, store references rather than
-copies, and rebuild from a sorted corpus offline. "Typo tolerance?" That moves toward
-edit-distance or a fuzzy index and is a different complexity budget.
+**Interviewer follow-up.** "How do you cap memory?" Keep K small, store references instead of
+copies, and rebuild from a sorted word list offline. "Typo tolerance?" That needs edit distance
+(count of edits between words) or a fuzzy index, which is a different cost budget.
 
 ### P8. Range sums over an immutable ledger
 
-**Problem.** An immutable ledger stores integer amounts in cents. Given many queries of the
-form "sum amounts from index L to index R inclusive", answer each in constant time after a
-single preprocessing pass.
+**Problem.** An immutable ledger (a log that never changes once written) stores amounts in cents.
+Many queries ask for the sum from index L to index R, both included. Answer each one in constant
+time after one preprocessing pass.
 
 **Constraints.** `0 <= amounts.length <= 1_000_000`; up to `1_000_000` queries; amounts may
 be negative; indices are validated as `0 <= L <= R < n`.
 
-**Say this out loud.** "The naive approach sums inside each query and is O(n · q). With a
-prefix array where `prefix[i + 1]` is the sum of the first i + 1 amounts, the answer is
-`prefix[R + 1] - prefix[L]`. That is O(n + q) overall. I use `long` and `Math.addExact` so a
-bad sum fails loudly instead of wrapping into a negative total."
+**In short:** Like keeping a running bank balance after every entry, so any span is just two balances subtracted. A prefix sum (saved running totals) turns a slow scan into one subtraction.
+
+**Say this out loud.** "Adding up inside every query is far too slow. Instead I save the total up
+to each index. Then the sum from L to R is the total up to R minus the total just before L. I use
+`long` (a bigger whole-number type) and `Math.addExact`, so a bad sum throws instead of quietly
+wrapping to a negative number."
 
 ```java
 public final class LedgerRanges {
@@ -697,33 +752,31 @@ public final class LedgerRanges {
 }
 ```
 
-**Complexity.** Preprocessing O(n) time and O(n) space; each query O(1). The escalation is
-O(n · q) — quadratic when q grows with n — and is impossible at a million queries.
+**Complexity.** Preprocessing is O(n) time and O(n) space; each query is O(1). The slow version
+is O(n · q), with q queries, and cannot handle a million queries.
 
-**Trap.** Off-by-one on inclusive ranges: using `prefix[right] - prefix[left]` drops the
-last element. Accumulating in `int` overflows silently. Applying a precomputed prefix to a
-ledger that accepts writes returns stale totals — a production bug disguised as an
-algorithm exercise.
+**Trap.** Using `prefix[right] - prefix[left]` drops the last item, because both ends count.
+Adding in `int` overflows silently. A precomputed prefix on a ledger that accepts writes serves
+stale totals, which is a real production bug hiding as an algorithm exercise.
 
-**Interviewer follow-up.** "What if amounts are updated?" Fenwick tree or segment tree gives
-O(log n) update and query. "What if you need min and max, not sum?" Segment tree. "Money in
-Java?" Use integer cents with explicit overflow checks, or `BigDecimal` when the domain
-requires it.
+**Interviewer follow-up.** "Amounts get updated?" Use a Fenwick tree (a structure that updates
+and sums in O(log n)) or a segment tree. "Need min and max too?" Segment tree. "Money in Java?"
+Use integer cents with checks, or `BigDecimal` when the domain demands exact decimals.
 
 ### P9. All pairs in a sorted latency array with difference D
 
-**Problem.** Given a sorted array of request latencies, return every distinct pair of values
-`(a, b)` such that `b - a == D`. Each distinct value pair should appear once, in ascending
-order.
+**Problem.** Given a sorted list of latencies, return every distinct pair `(a, b)` where
+`b - a == D`. Each value pair appears once, in ascending order.
 
 **Constraints.** `0 <= sorted.length <= 200_000`; latencies are non-negative `long` not
 exceeding `10^12`; `D >= 0`.
 
-**Say this out loud.** "A nested loop is O(n²). Since the array is sorted, I compress it into
-distinct values with counts first. Then two pointers walk the distinct values: if the
-difference is too small I move the left pointer, if it is too large I move the right pointer,
-and if it matches I record the pair and move both. For D equal to zero I need a value with a
-count of at least two, because one element cannot pair with itself."
+**In short:** Like finding two shelf prices with a fixed gap: start at both ends and move the marker that is too far off. Two pointers (two markers on a sorted list) do this after repeats are collapsed.
+
+**Say this out loud.** "A loop inside a loop is O(n²), too slow. The list is sorted, so I first
+collapse repeats into values with counts. Then I use two markers. If the gap is too small, I move
+the left one; too big, I move the right one. A match gets recorded and both markers move. For
+D = 0 I need a value counted at least twice, since one item cannot pair with itself."
 
 ```java
 import java.util.*;
@@ -778,31 +831,32 @@ public final class LatencyPairs {
 }
 ```
 
-**Complexity.** O(n) time to compress and scan, O(m) space where m is the number of distinct
-values. The naive nested loop is O(n²); a hash-set lookup per element is O(n) time but O(n)
-space and needs deduplication anyway.
+**Complexity.** O(n) time to collapse and scan, and O(m) space where m is the number of distinct
+values. A loop inside a loop is O(n²). A hash set (a collection with fast lookups) is O(n) time
+but O(n) space, and still needs duplicate removal.
 
-**Trap.** Returning `(x, x)` for D = 0 when x occurs once is a classic boundary failure.
-Emitting the same value pair many times happens when duplicates are not compressed.
-Subtracting values that span the full `long` range can overflow; the stated bound avoids it,
-but say that out loud.
+**Trap.** For D = 0, returning `(x, x)` when x appears once is a classic miss. Repeat pairs appear
+when duplicates are not collapsed. Values near the limits of `long` can overflow on subtract;
+the stated bound avoids it, but say that out loud.
 
-**Interviewer follow-up.** "What if the input is unsorted?" Sort first for O(n log n), or use
-a hash set for O(n) expected time at the cost of space. "Return index pairs instead?" Store
-first and last index per value during compression.
+**Interviewer follow-up.** "Unsorted input?" Sort first for O(n log n), or use a hash set for O(n)
+expected time at the cost of space. "Return index pairs?" Save first and last index per value
+while collapsing.
 
 ### P10. Choose non-adjacent jobs for maximum profit
 
-**Problem.** A maintenance orchestrator can run one job per slot, but it cannot run jobs in
-adjacent slots because they share a lock. Given the profit of each job in slot order, choose
-a subset with no adjacent slots that maximises total profit.
+**Problem.** A scheduler runs at most one job per slot, and jobs in neighbouring slots share a
+lock. Given each job's profit in slot order, pick non-neighbouring jobs with the biggest total
+profit.
 
 **Constraints.** `0 <= profit.length <= 100_000`; profits are non-negative `long`.
 
-**Say this out loud.** "This is the house-robber recurrence. At slot i I either skip it and
-keep the best answer for i-1, or take it and add profit[i] to the best answer for i-2. Two
-rolling variables are enough because I never look further back. If I needed the actual job
-list, I would keep a parent array."
+**In short:** Like picking chores on a calendar where you cannot work two days in a row. At each slot you either skip it or take it and jump back two slots. Dynamic programming (reusing answers from earlier slots) with two rolling numbers solves it.
+
+**Say this out loud.** "At each slot I have two choices. Skip it and keep the best answer so far,
+or take it and add its profit to the best answer from two slots back. I only need the last two
+answers, so two variables are enough. If I had to show the chosen jobs, I would also keep a note
+of each choice."
 
 ```java
 public final class JobScheduler {
@@ -825,30 +879,31 @@ public final class JobScheduler {
 }
 ```
 
-**Complexity.** O(n) time and O(1) space.
+**Complexity.** O(n) time and O(1) space. Each slot does one comparison, so the work grows with
+the number of jobs.
 
-**Trap.** Greedy selection fails: for `[8, 6, 4, 7]`, taking 8 and then 4 gives 12, while
-the optimal choice is 8 and 7 for 15. Using `int` for the total overflows with large
-profits. If adjacency really means "overlapping time windows" rather than "next index",
-this linear DP is the wrong model — sort by end time and use interval DP.
+**Trap.** A greedy pick (best choice right now) fails: for `[8, 6, 4, 7]`, taking 8 then 4 gives
+12, while 8 and 7 gives 15. An `int` total overflows with big profits. If "adjacent" really means
+overlapping time windows, this slot model is wrong; sort by end time and use interval dynamic
+programming instead.
 
-**Interviewer follow-up.** "What if the slots form a circle, so first and last are adjacent?"
-Run the DP twice: once excluding the first job and once excluding the last, then take the
-maximum. "How do you return chosen jobs?" Track the decision at each step in a boolean array
-and walk backwards.
+**Interviewer follow-up.** "Slots form a circle, so first and last touch?" Run the same solve
+twice: once without the first job and once without the last, then take the bigger total. "Return
+the chosen jobs?" Record each decision and walk backwards.
 
 ### P11. Minimum servers to cover time intervals
 
-**Problem.** Jobs occupy a server for a half-open interval `[start, end)`. Assign each job to
-a server without overlap and return the minimum number of servers required. Show that the
-greedy choice is safe.
+**Problem.** Each job holds a server for a half-open interval `[start, end)`. Assign jobs to
+servers with no overlap, using as few servers as possible. Explain why the choice is safe.
 
 **Constraints.** `0 <= jobs.size() <= 200_000`; times are non-negative `long`; `end > start`.
 
-**Say this out loud.** "Sort by start time. For each job, if the server that frees earliest
-has `end <= start`, I reuse it; otherwise I allocate a new server. Earliest-end-first is
-optimal because freeing the busiest resource soonest cannot hurt any later job. A min-heap
-gives me that server in O(log n)."
+**In short:** Like seating customers by always taking the table that frees up first. That greedy choice (best option right now) is safe here. A min-heap (a list that keeps the earliest end at the front) finds that table.
+
+**Say this out loud.** "I sort jobs by start time. For each job, I look at the server that frees
+earliest. If it is free by this job's start, I reuse it. If not, I add a server. Taking the
+earliest free server cannot hurt later jobs, because it leaves the others free longer. The heap
+finds that server quickly."
 
 ```java
 import java.util.*;
@@ -884,27 +939,29 @@ public final class ServerAllocator {
 }
 ```
 
-**Complexity.** O(n log n) time for sorting and heap operations, O(n) space.
+**Complexity.** O(n log n) time for sorting and heap steps, O(n) space. O(log n) means each heap
+step roughly halves the work.
 
-**Trap.** Using `busy.peek()[0] < job.start()` treats a job ending at t as still busy at t
-and over-provisions. Reusing a server with a later end time instead of the earliest one
-breaks optimality. Empty input must return 0, not 1.
+**Trap.** Using `<` instead of `<=` makes a job ending at t look busy at t, so you add a server
+you do not need. Reusing a server that frees later also breaks the best result. Empty input must
+return 0, not 1.
 
-**Interviewer follow-up.** "Return the actual assignments?" The heap already stores a server
-id; collect `(job, id)` pairs as you go. "What if some servers have different capabilities?"
-Group jobs by capability first, or model it as a matching problem and say so explicitly.
+**Interviewer follow-up.** "Return the actual assignments?" The heap already keeps a server id;
+collect job-and-id pairs as you go. "Servers have different skills?" Group jobs by skill first,
+or call it a matching problem and say so.
 
 ### P12. Longest window of unique request ids
 
-**Problem.** Given a sequence of request ids from one client, find the length of the longest
-contiguous window in which no id appears twice. This is the "no duplicate in-flight request"
-check used before replay protection.
+**Problem.** Given request ids from one client, find the longest stretch with no repeated id.
+This is the "no duplicate in-flight request" check used before replay protection.
 
 **Constraints.** `0 <= requestIds.length <= 200_000`; ids are non-null strings.
 
-**Say this out loud.** "I keep a set of ids currently inside the window. When the rightmost
-id is already present, I shrink from the left until it is gone. The invariant is that the
-set equals the ids in `[left, right]`. Each index enters and leaves once, so it is linear."
+**In short:** Like scanning a queue and remembering who is already in it; when you meet a repeat, drop people from the front until it is gone. A sliding window with a set (a collection of unique values) keeps that memory.
+
+**Say this out loud.** "I keep a set of ids inside my current stretch. When the next id is already
+in the set, I remove ids from the left until it is not. Then I add the new id and measure the
+stretch. Each id enters and leaves once, so the work grows linearly (in step with the input)."
 
 ```java
 import java.util.*;
@@ -934,27 +991,27 @@ public final class UniqueRequestWindow {
 }
 ```
 
-**Complexity.** O(n) average time and O(min(n, distinct)) space.
+**Complexity.** O(n) average time and O(min(n, distinct)) space. Each id is added and removed at
+most once.
 
-**Trap.** Using `if` instead of `while` when shrinking leaves the duplicate in the set and
-corrupts every later measurement. Returning the window bounds instead of the length is a
-common misreading — restate the output type first. Null ids throw from the set in some
-implementations; validate explicitly.
+**Trap.** Using `if` instead of `while` leaves the duplicate in the set and ruins every later
+count. Returning the window bounds instead of its length is a common misread, so restate the
+output type first. Validate null ids yourself; some sets throw on their own.
 
-**Interviewer follow-up.** "Combine this with a 60-second window." Now maintain both a set
-and a timestamp deque; the answer is the longest stretch that is unique *and* inside the
-time window. "What if the stream never ends?" Keep bounded state and emit rolling answers.
+**Interviewer follow-up.** "Combine this with a 60-second window?" Keep both a set and a queue of
+timestamps; the answer must be unique and recent. "The stream never ends?" Keep bounded state and
+keep emitting rolling answers.
 
 ---
 
 ## 5. How this list was assembled (29 Nov 2026)
 
-These are recurring 2026 backend coding-round patterns drawn from current interview guides
-and candidate-reported prompts, not a transcript of any one company's loop. The problems
-were chosen because they repeatedly appear when Java backend and Spring Boot roles add a
-pure coding round: rate limiting, event deduplication, latency analysis, dependency graphs,
-pagination, interval scheduling, and search. Where a source is candidate-reported, treat it
-as a signal of topic frequency, not a verified script. Article text has not been copied.
+These are 2026 backend coding-round themes drawn from current interview guides and candidate
+reports. They are not a transcript of any one company's interview loop. Each problem appears
+because Java backend and Spring Boot roles often add a pure coding round: rate limiting,
+deduplication, latency analysis, dependency graphs, pagination, interval scheduling, and search.
+Where a source is candidate-reported, treat it as a hint about how often a topic comes up, not a
+confirmed script. No article text has been copied.
 
 | Source | Type | Notes |
 | --- | --- | --- |
@@ -965,6 +1022,8 @@ as a signal of topic frequency, not a verified script. Article text has not been
 ---
 
 ## 6. Cheat sheet
+
+One line per pattern. Say these out loud as you code.
 
 | Pattern | One-line memory hook |
 | --- | --- |
@@ -986,8 +1045,8 @@ as a signal of topic frequency, not a verified script. Article text has not been
 
 ### 7.1 Lab: run a 60-minute mock coding round
 
-Use this as a live drill, not passive reading. Solve six problems without notes, then
-replay each one while narrating the talk-track from section 2. Record yourself if possible.
+Use this as a live drill, not passive reading. Solve six problems with no notes. Then replay each
+one while speaking the seven beats from section 2. Record yourself if you can.
 
 ```yaml
 lab:
@@ -1002,11 +1061,13 @@ lab:
   bonus_round: [P4, P6, P9, P11, P12]
 ```
 
-**Lab output:** for every problem, write down the invariant you stated, the naive bound, the
-improved bound, and one boundary case you tested. If you cannot write all four, you have not
-finished the problem even if the code passed.
+**Lab output:** for each problem, write down the rule you kept true, the slow bound, the better
+bound, and one boundary case you tested. Missing any one of the four means the problem is not
+finished, even if the code passed.
 
 ### 7.2 Break-it drills
+
+Each drill breaks one assumption on purpose.
 
 | # | Drill | What it teaches |
 | --- | --- | --- |
@@ -1023,23 +1084,23 @@ finished the problem even if the code passed.
 
 ### 7.3 Deliverable
 
-Create a personal sheet named `week-7-programming-notes.md` in your own workspace (not in
-this repository as part of this exercise) with:
+Create a personal sheet named `week-7-programming-notes.md` in your own workspace (not in this
+repository as part of this exercise) with:
 
-- [ ] All 12 problems solved once from the statement alone, without looking at the solutions.
-- [ ] For each solution, one sentence naming the invariant and one sentence naming the naive bound.
+- [ ] All 12 problems solved once from the statement alone, with no solutions open.
+- [ ] For each solution, one sentence for the rule you kept true and one for the slow bound.
 - [ ] A boundary-case table with at least six rows: empty, single, duplicates, tie, overflow, unsorted.
-- [ ] Two problems where you wrote the naive version first and then improved it, with the reason written down.
-- [ ] One 60-minute mock round recorded, including the interviewer follow-up answers.
+- [ ] Two problems where you wrote the slow version first, with the reason for the change.
+- [ ] One 60-minute mock round recorded, including your answers to the follow-ups.
 - [ ] A short list of patterns you still cannot implement in under ten minutes.
 
 ### 7.4 Self-check
 
-1. Can you explain why the sliding window is O(n) even though it contains a `while` loop?
-2. In P2, why does updating a `LinkedHashMap` key not change the output order?
-3. In P3, why is the heap a min-heap and what exactly does the root represent?
-4. In P4, what changes if intervals are closed at both ends instead of half-open?
-5. In P5, why is a boolean visited flag insufficient for cycle detection?
-6. In P6, how do you prove the predicate is monotonic before binary searching?
+1. Why is the sliding window in P1 O(n) even though it has a `while` loop?
+2. In P2, why does updating a `LinkedHashMap` key leave the output order unchanged?
+3. In P3, why do we use a min-heap, and what does the root (front item) stand for?
+4. In P4, what changes if intervals include both ends instead of excluding the end?
+5. In P5, why is a simple visited flag not enough to find a cycle?
+6. In P6, how do you show the test stays one-way before you binary search?
 7. In P8, what breaks if the ledger starts accepting updates tomorrow?
 8. For any problem above, can you name the production failure mode before reading section 3?

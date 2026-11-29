@@ -16,12 +16,11 @@ state the approach before you type, write compiling Java under 25 minutes, walk 
 by hand, and finish with an honest complexity and failure-mode statement — without prompting
 from the interviewer.
 
-**This is not a problem bank to memorise.** A programming round tests whether you can map a
-constraint to a data structure, keep the code correct while under time pressure, and notice
-the edge case before the compiler or the interviewer does. A weak candidate starts typing and
-discovers the pattern halfway through a broken loop. A strong candidate spends the first two
-minutes asking questions, says the plan out loud, and writes the brute force first if the
-optimal idea is not immediate.
+**This is not a problem bank to memorise.** A round tests whether you can match a constraint to
+a data structure, keep the code right under time pressure, and spot the edge case before the
+compiler or the interviewer does. A weak candidate starts typing and finds the pattern halfway
+through a broken loop. A strong candidate spends two minutes asking questions, says the plan out
+loud, and writes the brute force first if the best idea is not obvious.
 
 Every solution below is a **method or class**, not a `main` wrapper, because that is how real
 rounds are run. Assume `import java.util.*;` at the top of each snippet. Where two problems
@@ -29,33 +28,55 @@ share a helper (`TreeNode`, `Interval`), the first definition in this file appli
 
 ---
 
+## Plain-English glossary
+
+- **Approach** — the plan you say out loud before you type.
+- **Invariant** — a rule that stays true after every step of the loop.
+- **Sliding window** — a moving frame over data; you slide it instead of rechecking every pair.
+- **Two pointers** — two indexes that walk through the data together.
+- **Hash map** — a lookup table that stores one value under a key.
+- **Prefix sum** — the running total up to each position, so a range sum is a subtraction.
+- **Binary search** — a search that halves the remaining choices at every step.
+- **Monotone deque** — a queue kept in order so the best candidate sits at the front.
+- **BFS (breadth-first search)** — visiting nodes row by row, like ripples from a stone.
+- **DFS (depth-first search)** — following one path as far as it goes, then backing up.
+- **Topological sort** — an order where each prerequisite comes before the thing that needs it.
+- **Indegree** — the number of arrows pointing into a node; zero means it is ready.
+- **DP state** — the small fact you save from a solved smaller problem.
+- **Min-heap** — a heap that always keeps the smallest value on top.
+- **Backtracking** — trying a choice, then undoing it so the next choice starts clean.
+- **Trie** — a tree of letters where each path spells a word or prefix.
+
+---
+
 ## 1. How to run a programming round
 
-The score is not "did you produce code". It is "did you produce correct code and can you
+You are not scored on "did some code appear". You are scored on "is the code right, and can you
 defend it". Use the same seven moves every time.
 
-1. **Restate the problem in your own words.** One sentence. "I need the longest window with no
-   repeated character, returning a length, not the substring itself." If you cannot say it,
-   you do not understand it yet.
-2. **Clarify constraints and edge cases out loud.** Ask about input size, empty input, null
-   input, duplicates, negatives, whether the input may be mutated, and what to return when no
-   answer exists. These questions are not hesitation; they are the round.
-3. **State the approach BEFORE you type.** Say the pattern, the data structure, the invariant,
-   and the complexity you expect: "I will keep a map of last-seen indices and a left boundary;
-   the window is always valid, so each index is visited twice at most — O(n) time, O(k) space."
-   This is the sentence interviewers remember, which is why we **state the approach before you
-   type** every single time.
-4. **Write a working brute force if stuck.** A slow correct answer beats a fast wrong one. Get
-   the O(n²) version passing the examples, then improve one loop at a time. Most escalations in
-   this module are exactly that transformation.
-5. **Test two examples by hand.** One happy-path example from the prompt, one adversarial
-   example: empty input, single element, all duplicates, all equal values, a cycle, or the
-   boundary of the index range. Trace the variables on paper; do not trust your eyes.
-6. **State time and space complexity with the variables named.** "O(n log n) time because of
-   the sort, O(n) auxiliary space for the output list." Say what `n` means.
-7. **Name one failure mode.** "This assumes 32-bit values fit in `long`, and it mutates the
-   input grid. If the caller needs the grid intact, I copy it first." A candidate who names the
-   limitation owns the solution; one who hides it gets probed until it breaks.
+1. **Restate the problem in your own words.** One sentence. "I need the longest stretch with no
+   repeated letter, and I must return a length, not the string." If you cannot say it simply, you
+   do not understand it yet.
+2. **Ask about the edges out loud.** How big is the input? Can it be empty or `null`? Are
+   duplicates allowed? May I change the input? What do I return when there is no answer? These
+   questions are not hesitation. They are the round.
+3. **State the approach BEFORE you type.** Name the pattern, the data structure, and the cost you
+   expect: "I will keep a map of last-seen positions and a left edge. The window stays valid, so
+   each position is handled at most twice — O(n) time, O(k) space." Here O(n) means the work grows
+   with the number of items — twice the data, about twice the work. This is the sentence
+   interviewers remember, which is why we **state the approach before you type** every single
+   time.
+4. **Write a slow correct version if you are stuck.** A slow right answer beats a fast wrong one.
+   Get the O(n²) version passing the examples, then improve one loop at a time. Most upgrades in
+   this module are exactly that move.
+5. **Test two examples by hand.** Use one normal example from the prompt and one nasty case:
+   empty input, one item, all duplicates, a cycle, or the edge of the index range. Trace the
+   variables on paper. Do not trust your eyes.
+6. **Say the cost and name what it depends on.** "O(n log n) time because of the sort, O(n) extra
+   space for the output." Say what `n` means. O(log n) means each step roughly halves the work.
+7. **Name one way this can break.** "This assumes the values fit in `long`, and it changes the
+   input grid. If the caller needs the grid intact, I copy it first." Naming the limit shows you
+   own the solution. Hiding it invites questions until it breaks.
 
 **Timing template for a 45-minute round:** 3 minutes clarifying, 2 minutes stating the plan,
 15–18 minutes coding, 5 minutes hand-testing, 5 minutes complexity and follow-ups, remainder
@@ -66,8 +87,8 @@ thinking.
 
 ## 2. Pattern selection and scale limits
 
-Pattern recognition is a decision table, not magic. When you see the left column, say the
-middle column out loud before writing anything.
+Pattern recognition is a decision table, not magic. When you see the left column, say the middle
+column out loud before writing anything.
 
 | When you see... | Think... | First question to ask |
 | --- | --- | --- |
@@ -86,8 +107,7 @@ middle column out loud before writing anything.
 | Explore all combinations/permutations | Backtracking | Are choices distinct? When do I prune? |
 | Prefix search / autocomplete | Trie | How many suggestions, and in what order? |
 
-The second table is what separates a solution that passes examples from one that survives
-production-sized input.
+The next table tells you whether your solution survives a production-sized input.
 
 | Pattern | Typical time | Auxiliary space | What breaks at scale |
 | --- | --- | --- | --- |
@@ -112,10 +132,18 @@ production-sized input.
 no repeated character. **Constraints:** `0 <= s.length() <= 10^5`; characters are ASCII; empty
 string returns `0`; `null` is rejected with a clear exception.
 
-**Say this out loud:** "I will hold a window `[left, right]` that is always valid. A map stores
-the most recent index of each character. When I see a repeat inside the window, I jump `left`
-past its previous position — using `max` so a pointer never moves backwards. Every index enters
-and leaves once: O(n) time, O(min(n, alphabet)) space."
+**In short:** Move a frame across the string, and when a letter repeats inside it, pull the
+frame's left edge past the old letter.
+
+Think of a picture frame sliding over a row of letters. You keep the frame clean of duplicates,
+and you never slide its left edge backwards. That is the sliding window (a moving stretch you
+update instead of rechecking every pair) idea.
+
+**Say this out loud:** "I keep a window from `left` to `right`, and it is always clean. A map
+(a lookup table that stores one value under a key) remembers the last place I saw each letter.
+When a letter repeats inside the window, I move `left` just past its old spot. I use `max` so
+`left` never goes backwards. Each letter enters once and leaves once: O(n) time,
+O(min(n, alphabet)) space."
 
 ```java
 public final class StringWindows {
@@ -137,14 +165,13 @@ public final class StringWindows {
 
 **Complexity.** O(n) time, O(min(n, 128)) space for an ASCII alphabet.
 
-**Trap.** Moving `left = lastSeen.get(c) + 1` without `Math.max`. On `"abba"`, when the second
-`a` is read, the stored index of `a` (0) lies *before* the current `left` (2), so `left` would
-jump backwards and the answer becomes wrong. The other trap is returning the substring instead
-of its length when the prompt asks for a length.
+**Trap.** Writing `left = lastSeen.get(c) + 1` without `Math.max` lets `left` jump backwards. On
+`"abba"`, the stored index of `a` is 0 while `left` is already 2. The answer goes wrong. Check
+the output too: the prompt asks for a length, not the substring.
 
-**Follow-up.** "What if the alphabet is Unicode code points rather than `char`?" Switch the
-loop to `s.codePoints()` and use `Map<Integer, Integer>`; index bookkeeping must then count
-code points, not UTF-16 units, or the returned length changes meaning.
+**Follow-up.** "What if the alphabet is Unicode code points rather than `char`?" Loop over
+`s.codePoints()` and use `Map<Integer, Integer>`. Now count code points, not UTF-16 units, or the
+returned length means something different.
 
 ### P2. Maximum sum of a fixed-size window
 
@@ -152,9 +179,16 @@ code points, not UTF-16 units, or the returned length changes meaning.
 consecutive elements. **Constraints:** `1 <= k <= nums.length`; values up to `10^9`; the sum
 may exceed `int` range; `null` and invalid `k` are rejected.
 
-**Say this out loud:** "I compute the first window once, then slide: add the entering element,
-subtract the leaving element. That makes each element touched twice, O(n) time and O(1)
-extra space. I accumulate in `long` because ten values of `10^9` already overflow an `int`."
+**In short:** Add the incoming number, subtract the outgoing one, and your group total is ready
+in one step.
+
+Think of `k` people standing in a line. When one leaves and one joins, you update the total
+instead of counting the whole line again. That is a fixed-size sliding window (a group of `k`
+neighbouring values you move along the array).
+
+**Say this out loud:** "I add up the first `k` numbers once. Then I add the incoming number and
+subtract the outgoing one. Each number is touched twice: O(n) time and O(1) extra space. I use
+`long` because ten values of `10^9` already overflow an `int`."
 
 ```java
 public static long maxSumOfWindow(int[] nums, int k) {
@@ -173,15 +207,15 @@ public static long maxSumOfWindow(int[] nums, int k) {
 
 **Complexity.** O(n) time, O(1) extra space.
 
-**Trap.** Three failures hide here. Using `int` for `window` overflows silently. Starting the
-loop at `right = k - 1` double-counts the last element of the first window. Forgetting the cast
-to `long` in the subtraction means the arithmetic happens in `int` before widening, so the
-overflow happens anyway.
+**Trap.** Three bugs hide here. Using `int` for `window` overflows silently. Starting at
+`right = k - 1` counts the last element of the first window twice. Forgetting the cast to `long`
+in the subtraction means `int` arithmetic happens first, so it overflows before widening.
 
-**Follow-up.** "Now find the longest subarray with sum at least K, including negatives." A
-plain sliding window is invalid because sums are not monotonic with negatives; use a prefix sum
-plus a monotonic deque of candidate left boundaries, O(n) time and O(n) space. Say that before
-you try to patch the window.
+**Follow-up.** "Now find the longest subarray with sum at least K, including negatives." A plain
+window no longer works, because adding a negative number lowers the sum. Use a prefix sum (the
+running total up to each index) plus a monotone deque (a queue kept in order so the best left
+edge sits at the front). That is O(n) time and O(n) space. Say this before trying to patch the
+window.
 
 ---
 
@@ -194,11 +228,19 @@ Return a map from group key to the words in that group, preserving the order in 
 first appeared. **Constraints:** `0 <= words.size() <= 10^4`; each word length `<= 100`;
 all characters are `a`–`z`; `null` entries are rejected.
 
-**Say this out loud:** "The brute force compares every pair of words after sorting their
-characters — O(n²·L log L), which dies at 10⁴ words. Instead I build a *canonical signature*: a
-26-slot frequency vector encoded as `count#count#...`. Equal signatures mean equal multisets of
-letters, so grouping is one pass: O(n·(L + 26)) expected time and O(n·L) space for the output.
-I use `LinkedHashMap` so the result order is deterministic."
+**In short:** Give each word a name made from its letter counts, then drop words with the same
+name into the same pile.
+
+Think of sorting a drawer of socks. You do not compare every sock with every other sock. You
+label each one and drop it into a pile. A hash map (a lookup table that stores one value under a
+key) holds the piles.
+
+**Say this out loud:** "Comparing every pair of words after sorting their letters is
+O(n²·L log L). That dies at 10⁴ words. Instead I build a signature, a name made from the letter
+counts. I count `a` to `z` and write the counts as `count#count#...`, so no two names blur
+together. Words with the same signature go in one pile in a single pass: O(n·(L + 26)) expected
+time and O(n·L) space for the output. I use `LinkedHashMap` so the piles keep their first-seen
+order."
 
 ```java
 public static Map<String, List<String>> groupAnagrams(List<String> words) {
@@ -222,20 +264,19 @@ public static Map<String, List<String>> groupAnagrams(List<String> words) {
 
 **Complexity.** O(n·(L + 26)) expected time; O(n·L) space including returned strings.
 
-**Trap.** Encoding counts as raw characters (`'a' + count`) silently collides once a letter
-appears more than a few dozen times and relies on a narrow character range; the `#` delimiter
-removes the ambiguity. The other common bug is sorting each word and using that as the key:
-correct, but O(n·L log L) rather than O(n·L). Say the trade-off rather than letting the
-interviewer find it.
+**Trap.** Encoding counts as raw characters (`'a' + count`) collides once a letter appears more
+than a few dozen times. The `#` separator removes that ambiguity. Sorting each word and using
+that as the key also works, but costs O(n·L log L) instead of O(n·L). Name that trade-off
+yourself.
 
 **Follow-up.** "What if words can contain any Unicode and length is unbounded?" Replace the
-fixed `int[26]` with `Map<Character, Integer>`, or use a sorted character array as the key if
-the alphabet is too large to count. Both change the space profile; name which one you prefer
-and why.
+fixed `int[26]` with a `Map<Character, Integer>`, or use a sorted character array as the key if
+the alphabet is too large to count. Both change the space used. Say which one you prefer and
+why.
 
-**Escalation recap.** The naive pairwise version is O(n²·L); the counting-signature version is
-O(n·L). That transformation — replace repeated comparison with a canonical key — is the
-single most reusable move in hash-map rounds.
+**Escalation recap.** Checking every pair costs O(n²·L). Building one key per word costs
+O(n·L). Swapping repeated comparisons for one shared key is the most reusable move in hash-map
+rounds.
 
 ---
 
@@ -247,10 +288,17 @@ single most reusable move in hash-map rounds.
 at an unknown pivot, return the index of `target` or `-1`. **Constraints:**
 `0 <= nums.length <= 5000`; values are distinct; no duplicates in the base case.
 
-**Say this out loud:** "The rotation guarantees that at least one half around `mid` is sorted.
-I compare `nums[mid]` with `nums[right]` to decide which half is ordered, then check whether
-the target lies inside that ordered half. If it does, I discard the other half; otherwise I
-discard the ordered one. This is still binary search: O(log n) time, O(1) space."
+**In short:** After a rotation, one half around the middle is still in order; search in that
+half.
+
+Think of a sorted row that was cut and swapped. At any middle point, one of the two sides still
+reads in order. Binary search (repeatedly halving the search range) works once you know which
+side that is.
+
+**Say this out loud:** "I compare `nums[mid]` with `nums[right]` to see which half is in order.
+Then I check whether the target fits inside that ordered half. If it does, I throw away the other
+half. If it does not, I throw away the ordered half. Each step roughly halves the work:
+O(log n) time, O(1) space."
 
 ```java
 public static int searchRotated(int[] nums, int target) {
@@ -274,14 +322,14 @@ public static int searchRotated(int[] nums, int target) {
 
 **Complexity.** O(log n) time, O(1) space.
 
-**Trap.** Testing `nums[left] < nums[mid]` with a strict inequality loses the single-element
-left half when `left == mid`, so add `<=`. The other bug is computing `mid = (left + right) / 2`
-on large index ranges; `left + (right - left) / 2` avoids overflow. Empty input is handled
-because `right` becomes `-1` and the loop never runs.
+**Trap.** Using `nums[left] < nums[mid]` with a strict inequality loses the single-element left
+half when `left == mid`, so keep `<=`. Computing `mid = (left + right) / 2` can overflow on
+large index ranges; `left + (right - left) / 2` avoids it. Empty input is fine because `right`
+becomes `-1` and the loop never runs.
 
 **Follow-up.** "Now allow duplicates." When `nums[left] == nums[mid] == nums[right]`, you cannot
-tell which half is sorted; advance `right--` one step. Correct, but worst case degrades to
-O(n) — for `[1,1,1,1,2,1]` you effectively scan. State the degradation; do not claim O(log n).
+tell which half is sorted. Move `right--` one step. The code stays correct, but the worst case
+drops to O(n): for `[1,1,1,1,2,1]` you effectively scan. State that drop; do not claim O(log n).
 
 ---
 
@@ -293,10 +341,17 @@ O(n) — for `[1,1,1,1,2,1]` you effectively scan. State the degradation; do not
 between left-to-right and right-to-left starting left-to-right. **Constraints:** up to 10⁴
 nodes; `null` root returns an empty list.
 
-**Say this out loud:** "This is BFS with a direction flag. I capture `queue.size()` before
-processing each level so newly enqueued children do not bleed into the current row. A `LinkedList`
-used as a deque lets me `addLast` or `addFirst` in O(1) instead of reversing afterwards. O(n)
-time, O(w) space where `w` is the maximum width."
+**In short:** Read the tree one row at a time, and read every other row in the opposite
+direction.
+
+Think of people standing in rows. You read one row left to right, the next right to left. A
+breadth-first search (BFS, visiting nodes row by row) gives you the rows, and a flag gives you the
+direction.
+
+**Say this out loud:** "I use BFS with a direction flag. Before I start a row, I save
+`queue.size()` so children added during the row do not join it. A `LinkedList` used as a deque
+(a queue that can add at either end) lets me add to the front or the back in O(1). No reversing
+afterwards. O(n) time, O(w) space where `w` is the maximum width."
 
 ```java
 public static final class TreeNode {
@@ -331,14 +386,13 @@ public static List<List<Integer>> zigzagLevelOrder(TreeNode root) {
 
 **Complexity.** O(n) time, O(w) queue space plus O(n) for the result.
 
-**Trap.** Using a `for (int i = 0; i < queue.size(); i++)` loop with a changing denominator:
-children are added while the loop runs, so the level never ends. Capture the size first. The
-second trap is flipping the flag for an empty level; flipping once per processed level is
-correct.
+**Trap.** A loop like `for (int i = 0; i < queue.size(); i++)` checks a size that keeps changing.
+Children join the row while it runs, so it never ends. Save the size first. Flip the direction
+once per row you actually process, not once per empty row.
 
-**Follow-up.** "Do the same bottom-up." Reverse the completed list of rows at the end, or use
-a deque of rows and `addFirst`. Both are O(n); mention that direction flags and row reversal
-are the same idea expressed at different granularity.
+**Follow-up.** "Do the same bottom-up." Reverse the finished list of rows at the end, or use a
+deque of rows and `addFirst`. Both are O(n). The direction flag and the row reversal are the same
+idea at different scales.
 
 ### P6. Validate a binary search tree
 
@@ -346,10 +400,17 @@ are the same idea expressed at different granularity.
 Java `int`, including `Integer.MIN_VALUE` and `Integer.MAX_VALUE`; strict ordering — no
 duplicates; up to 10⁴ nodes.
 
-**Say this out loud:** "Checking only that each node's left child is smaller and right child is
-larger is not enough; a deeper descendant can violate an ancestor's bound. I carry `(low, high)`
-bounds down the tree and widen them to `long` so a node equal to `Integer.MIN_VALUE` is not
-mistaken for the sentinel. That is O(n) time and O(h) recursion space."
+**In short:** Carry a lower and an upper limit down the tree; every node must sit inside its
+limits.
+
+Think of a corridor with gates. Each turn narrows the gate, and no node may step outside it. A
+depth-first search (DFS, following one branch as far as it goes before backing up) carries those
+limits down.
+
+**Say this out loud:** "Checking only the left child and the right child is not enough. A deeper
+node can break a limit set by an ancestor. I carry a `(low, high)` range down the tree and widen
+it to `long`, so a node equal to `Integer.MIN_VALUE` is not mistaken for the sentinel. That is
+O(n) time and O(h) recursion space."
 
 ```java
 public static boolean isValidBst(TreeNode root) {
@@ -366,16 +427,15 @@ private static boolean valid(TreeNode node, long low, long high) {
 
 **Complexity.** O(n) time, O(h) stack where `h` is tree height — O(n) for a skewed tree.
 
-**Trap.** Using `int low`/`int high` initialized to `Integer.MIN_VALUE`/`MAX_VALUE`: a node with
-`Integer.MIN_VALUE` is then rejected even when it is a legitimate leftmost node. Using `<`
-instead of `<=` in the bound check silently accepts duplicates when the contract says strict.
-If duplicates are allowed on one side, change exactly one comparison and say which side.
+**Trap.** Using `int` bounds of `Integer.MIN_VALUE` and `MAX_VALUE` rejects a real leftmost node
+whose value is `Integer.MIN_VALUE`. Using `<` instead of `<=` in the bound check accepts
+duplicates when the contract forbids them. If duplicates are allowed on one side, change exactly
+one comparison and say which side.
 
-**Follow-up.** "Now give me the lowest common ancestor of two nodes." Walk from the root: if
-both targets are below the current node, go down; if neither is, go up is impossible with a
-single downward pass, so instead recurse left and right and return the first node where one
-target appears in each subtree (or the node itself is a target). O(n) time, O(h) stack — and
-that answer assumes parent pointers are not available.
+**Follow-up.** "Now give me the lowest common ancestor of two nodes." Recurse from the root into
+both subtrees. If one target is in each subtree, or the current node is a target, that node is
+the answer. If both targets sit below one side, go into that side. O(n) time, O(h) stack — and
+this assumes there are no parent pointers.
 
 ---
 
@@ -387,10 +447,17 @@ that answer assumes parent pointers are not available.
 components of land using 4-directional adjacency. **Constraints:** `rows × cols <= 10⁴`;
 the grid may be mutated in place; diagonals are *not* connected.
 
-**Say this out loud:** "I scan every cell; on the first unseen `'1'` I increment the count and
-flood-fill that island with BFS, marking cells as `'0'` when I enqueue them so no cell is queued
-twice. Encoding a cell as `row * cols + col` avoids a coordinate class. Every cell is visited
-once: O(R·C) time, O(R·C) queue space in the worst case."
+**In short:** Count islands by flooding each new piece of land and marking every cell you reach.
+
+Think of a maze of land squares. Step onto one square, mark every connected square as visited,
+then move on to the next unvisited island. A grid search (BFS or DFS over cells) uses only the
+four neighbours: up, down, left, right.
+
+**Say this out loud:** "I scan every cell. The first time I see a `'1'`, I count an island and
+flood-fill it, visiting connected land with BFS. I mark a cell as `'0'` when I add it to the
+queue, so two neighbours cannot queue it twice. I store a cell as `row * cols + col` instead of
+making a small coordinate class. Every cell is seen once: O(R·C) time, O(R·C) queue space in the
+worst case."
 
 ```java
 public static int numIslands(char[][] grid) {
@@ -427,15 +494,15 @@ public static int numIslands(char[][] grid) {
 
 **Complexity.** O(R·C) time, O(R·C) worst-case queue space.
 
-**Trap.** Marking on dequeue instead of enqueue lets the same land cell be queued by two
-neighbours before either is processed, inflating work. Checking `grid[nr][nc]` before the bounds
-check throws `ArrayIndexOutOfBoundsException` at the edges. And if the caller owns the grid,
-mutation is a contract violation — copy the rows first and say so.
+**Trap.** Marking on dequeue instead of enqueue lets two neighbours queue the same land cell
+before either processes it. Checking `grid[nr][nc]` before the bounds check throws
+`ArrayIndexOutOfBoundsException` at the edges. And if the caller owns the grid, changing it
+breaks the contract. Copy the rows first and say so.
 
 **Follow-up.** "The grid is a live stream and cells flip from water to land." Recomputing the
-flood fill per query is too expensive; use union-find with O(α(n)) amortised union and keep a
-running component count. Name the trade-off: union-find handles additions easily, deletions
-are the hard direction.
+flood fill for every query is too slow. Use union-find with O(α(n)) amortised union (averaged
+over many operations, effectively constant) and keep a running component count. Name the
+trade-off: union-find handles additions easily, deletions are the hard direction.
 
 ### P8. Course schedule (cycle detection with topological sort)
 
@@ -443,10 +510,18 @@ are the hard direction.
 all courses can be completed. **Constraints:** `0 <= numCourses <= 5000`; each edge has exactly
 two ints; duplicate edges are possible and harmless.
 
-**Say this out loud:** "A prerequisite must come before its course, so I build edges
-`prereq -> course` and count indegrees. Kahn's algorithm starts from indegree-zero courses and
-removes outgoing edges; if I process every course, there is no cycle. O(V + E) time and
-O(V + E) space. This is a directed graph — an undirected cycle check would be wrong."
+**In short:** Take the courses with no remaining prerequisites first; if you cannot finish them
+all, there is a cycle.
+
+Think of a to-do list where some tasks block others. You start with tasks that block nobody.
+A topological sort (an order where each prerequisite comes before the course that needs it) gives
+you that order, and Kahn's algorithm is the way to build it.
+
+**Say this out loud:** "A prerequisite must come before its course, so I draw an edge
+`prereq -> course` and count the arrows into each course, its indegree. Kahn's algorithm starts
+from courses with indegree zero and removes their outgoing arrows. If I process every course,
+there is no cycle. This graph has direction, so an undirected cycle check would be wrong.
+O(V + E) time and O(V + E) space."
 
 ```java
 public static boolean canFinish(int numCourses, int[][] prerequisites) {
@@ -482,15 +557,14 @@ public static boolean canFinish(int numCourses, int[][] prerequisites) {
 **Complexity.** O(V + E) time, O(V + E) space. Note that this mutates `indegree`; copy it if
 the caller needs it afterwards.
 
-**Trap.** Reversing the edge direction makes a valid acyclic plan look cyclic, and vice versa.
-The other mistake is returning `!ready.isEmpty()` at the end: an empty queue is exactly what a
-fully processed graph looks like. Compare the processed count with `numCourses`, which also
-counts isolated courses correctly.
+**Trap.** Reversing the arrows makes a valid plan look cyclic, and a cyclic one look valid.
+Returning `!ready.isEmpty()` at the end is also wrong: an empty queue is exactly what a fully
+processed graph looks like. Compare the processed count with `numCourses`. That also counts
+courses with no edges at all.
 
-**Follow-up.** "Return an actual valid order, not just a boolean." Collect each `course` as it
-is removed from `ready`; the resulting list is a topological order. If several answers are
-valid, replacing the deque with a priority queue gives the lexicographically smallest one at
-O((V + E) log V).
+**Follow-up.** "Return an actual valid order, not just a boolean." Collect each course as you
+remove it from `ready`; that list is a topological order. If several orders are valid, use a
+priority queue instead of the deque to get the smallest valid order at O((V + E) log V).
 
 ---
 
@@ -502,9 +576,15 @@ O((V + E) log V).
 can rob without robbing two adjacent houses. **Constraints:** `0 <= houses.length <= 10^5`;
 each value up to `10^9`.
 
-**Say this out loud:** "At each house the decision is take-or-skip. Taking depends on the best
-through `i-2`; skipping depends on `i-1`. Two rolling variables are enough — I do not need the
-whole array. O(n) time, O(1) space, and `long` for the accumulation."
+**In short:** At each house, take it or skip it. You only need two running totals to decide.
+
+Think of walking down a street and deciding house by house. Robbing this house rules out the next
+one. Dynamic programming (saving the answer to a smaller problem so you do not redo it) turns
+that decision into a short loop.
+
+**Say this out loud:** "At each house I either take it or skip it. Taking uses the best total up
+to `i-2`; skipping uses the best up to `i-1`. Two rolling variables are enough, so I do not need
+the whole array. O(n) time, O(1) space, and `long` for the accumulation."
 
 ```java
 public static long rob(int[] houses) {
@@ -522,14 +602,14 @@ public static long rob(int[] houses) {
 
 **Complexity.** O(n) time, O(1) extra space.
 
-**Trap.** The greedy "take every other house starting with the larger first" fails on
-`[2,1,1,2]`: it picks houses 0 and 2 for `3`, while the optimum is `4` from houses 0 and 3.
-The second trap is assigning `oneBack = current` before computing `twoBack`, which overwrites
-the value the take branch needs. Update both from the old values.
+**Trap.** The greedy rule "take every other house, starting with the larger first" fails on
+`[2,1,1,2]`. It picks houses 0 and 2 for `3`, while houses 0 and 3 give `4`. The second trap is
+setting `oneBack = current` before computing `twoBack`, which overwrites the value the take
+branch needs. Update both from the old values.
 
-**Follow-up.** "The houses are arranged in a circle." Then the first and last are adjacent,
-so the answer is `max(rob(A[0..n-2]), rob(A[1..n-1]))` — two linear runs, still O(n) time and
-O(1) space. For `n == 1`, return that single value.
+**Follow-up.** "The houses are arranged in a circle." Now the first and last houses are
+neighbours. The answer is `max(rob(A[0..n-2]), rob(A[1..n-1]))`: two straight streets, still O(n)
+time and O(1) space. For `n == 1`, return that single value.
 
 ### P10. Longest common subsequence
 
@@ -537,10 +617,17 @@ O(1) space. For `n == 1`, return that single value.
 characters in the same relative order, not necessarily contiguous. **Constraints:** both
 lengths `<= 2000`; empty string returns `0`.
 
-**Say this out loud:** "Define `dp[i][j]` as the LCS length of the prefixes `a[0..i-1]` and
-`b[0..j-1]`. If the last characters match, it is `dp[i-1][j-1] + 1`; otherwise it is the max of
-dropping one character from either prefix. The `(m+1)×(n+1)` table makes the base case free:
-row 0 and column 0 are zeros. O(m·n) time and space."
+**In short:** Fill a table with the best match for every pair of prefixes, then read the last
+cell.
+
+Think of two words laid side by side. You match letters in order, and skipping a letter is
+allowed. A subsequence keeps the order but allows gaps. A table saves the best match so far for
+each pair of prefixes.
+
+**Say this out loud:** "I define `dp[i][j]` as the best match for the prefixes `a[0..i-1]` and
+`b[0..j-1]`. If the last letters match, I take `dp[i-1][j-1] + 1`. If not, I take the better of
+dropping a letter from one side or the other. The `(m+1)×(n+1)` table makes the empty-prefix case
+free: row 0 and column 0 are zeros. O(m·n) time and space."
 
 ```java
 public static int longestCommonSubsequence(String a, String b) {
@@ -564,15 +651,15 @@ public static int longestCommonSubsequence(String a, String b) {
 
 **Complexity.** O(m·n) time, O(m·n) space.
 
-**Trap.** Using `a.charAt(i)` with an `i` that runs to `m` throws at the last row. The table
-index is a prefix *length*, so the character is at `i - 1`. Confusing LCS with longest common
-*substring* is the conceptual trap: a substring must reset its counter when characters differ;
-a subsequence carries previous state forward.
+**Trap.** Using `a.charAt(i)` with an `i` that reaches `m` throws on the last row. The table index
+is a prefix *length*, so the letter sits at `i - 1`. Also keep this distinct from longest common
+*substring*: a substring resets its counter when letters differ, while a subsequence carries the
+old result forward.
 
-**Follow-up.** "Can you reduce the space?" Each row depends only on the previous row and the
-current row's left neighbour. Keep two `int[n+1]` arrays and swap them: O(n) space, O(m·n)
-time. To reconstruct the actual subsequence you need the full table or a divide-and-conquer
-reconstruction, so ask whether the interviewer wants the length or the string.
+**Follow-up.** "Can you reduce the space?" Each row needs only the previous row and the cell to
+its left. Keep two `int[n+1]` arrays and swap them: O(n) space, O(m·n) time. To rebuild the actual
+subsequence you need the full table or a divide-and-conquer rebuild, so ask whether the
+interviewer wants a length or the string.
 
 ---
 
@@ -584,10 +671,16 @@ reconstruction, so ask whether the interviewer wants the length or the string.
 position, counting duplicates as separate elements. **Constraints:** `1 <= k <= nums.length`;
 `nums.length <= 10^5`.
 
-**Say this out loud:** "I keep a min-heap of the `k` largest elements seen so far. When a new
-value beats the heap's minimum, I evict that minimum and insert the new value. At the end the
-heap root is exactly the `k`th largest. O(n log k) time, O(k) space — this matters when `k` is
-small and `n` is large."
+**In short:** Keep the best `k` values you have seen; the smallest of those is the kth largest.
+
+Think of keeping a pocket of the top `k` scores. When a new score beats the worst one in your
+pocket, swap them. A min-heap (a heap that keeps the smallest value on top) gives you that worst
+value instantly.
+
+**Say this out loud:** "I keep a min-heap of the `k` largest values seen so far. When a new value
+beats the heap's minimum, I remove that minimum and add the new value. At the end the heap's top
+is exactly the `k`th largest. O(n log k) time, O(k) space — this matters when `k` is small and
+`n` is large."
 
 ```java
 public static int kthLargest(int[] nums, int k) {
@@ -608,16 +701,15 @@ public static int kthLargest(int[] nums, int k) {
 
 **Complexity.** O(n log k) time, O(k) space.
 
-**Trap.** Using a max-heap and polling `k - 1` times is O(n + k log n) to build plus poll, and
-if you build by offering one at a time it becomes O(n log n) — correct but not the expected
-answer. The subtler bug is `value >= minHeap.peek()`, which does extra work without changing
-the result, or forgetting the `k > nums.length` check and returning `null` from `peek()` on an
-empty heap.
+**Trap.** A max-heap with `k - 1` polls is O(n + k log n) to build and poll, and adding values one
+by one makes it O(n log n). Correct, but not the expected answer. Writing `value >=
+minHeap.peek()` does extra work for no benefit. Forgetting `k > nums.length` makes `peek()`
+return `null` on an empty heap.
 
-**Follow-up.** "Can you do better than O(n log k) on average?" Quickselect partitions around a
-pivot and recurses into only the side containing the target: O(n) expected time, O(n) worst
-case, O(1) auxiliary space with an in-place partition. Then ask whether the input may be
-mutated, because in-place partitioning changes it.
+**Follow-up.** "Can you do better than O(n log k) on average?" Quickselect splits around a pivot
+and only recurses into the side holding the target: O(n) expected time, O(n) worst case, O(1)
+auxiliary space with an in-place split. Ask whether the input may be changed, because an in-place
+split changes it.
 
 ---
 
@@ -629,10 +721,17 @@ mutated, because in-place partitioning changes it.
 `0 <= intervals.size() <= 10^4`; each interval has two ints with `start <= end`; intervals that
 touch at an endpoint count as overlapping; the input list must not be modified.
 
-**Say this out loud:** "The pairwise version compares all pairs, O(n²), and still needs a
-transitive merge pass. Sort by start instead, then sweep once keeping the current merged
-start/end. A new interval overlaps when `next.start <= currentEnd` — with the endpoint rule the
-interviewer just confirmed. O(n log n) time for the sort, O(n) space for the copy and result."
+**In short:** Sort by start time, then walk once and join any range that touches the one you are
+holding.
+
+Think of appointment cards laid out in time order. You keep one open appointment and extend its
+end whenever the next card runs into it. That single walk is a sweep (one ordered pass over
+sorted data).
+
+**Say this out loud:** "Comparing all pairs is O(n²) and still needs a merge pass. I sort by
+start and sweep once, keeping the current start and end. A new range overlaps when
+`next.start <= currentEnd`, using the endpoint rule we just agreed. O(n log n) time for the sort,
+O(n) space for the copy and result."
 
 ```java
 public record Interval(int start, int end) {
@@ -666,15 +765,13 @@ public static List<Interval> merge(List<Interval> input) {
 
 **Complexity.** O(n log n) time, O(n) space for the sorted copy and output.
 
-**Trap.** Comparing with `next.start() < end` drops the endpoint-touching case; using
-`(a, b) -> a.start() - b.start()` as the comparator overflows for widely separated ints —
-`Comparator.comparingInt` avoids it. Sorting in place violates the stated contract; the copy
-is not optional.
+**Trap.** Using `next.start() < end` loses the endpoint-touching case. A comparator of
+`(a, b) -> a.start() - b.start()` overflows for far-apart ints; `Comparator.comparingInt` avoids
+it. Sorting the caller's list in place breaks the contract, so the copy is not optional.
 
-**Follow-up.** "Minimum number of meeting rooms needed?" Same sort, but use a min-heap of end
-times: for each interval, if the smallest end is `<= next.start`, reuse that room; otherwise
-allocate one. O(n log n) time, O(n) space. That is the sweep idea expressed with a heap
-instead of a single running interval.
+**Follow-up.** "Minimum number of meeting rooms needed?" Sort the same way, but keep a min-heap
+of end times. If the smallest end is `<= next.start`, reuse that room; otherwise take a new one.
+O(n log n) time, O(n) space. This is the sweep idea with a heap instead of one running range.
 
 ---
 
@@ -685,10 +782,16 @@ instead of a single running interval.
 **Problem.** Given an array of **distinct** integers, return every permutation. **Constraints:**
 `1 <= nums.length <= 8`; output size is `n!` so the bound matters.
 
-**Say this out loud:** "I build one permutation at a time with a `boolean[] used` and a deque
-path. At each depth I try every unused index, mark it, recurse, then undo the mark and the
-path entry — the undo is what makes siblings independent. There are `n!` leaves and `n` work
-per branch: O(n·n!) time, O(n) recursion/path space besides the output."
+**In short:** Build one ordering at a time, and undo each choice so the next branch starts clean.
+
+Think of arranging books on a shelf. Pick one book, arrange the rest, then put it back and try
+another. Backtracking (try a choice, undo it, try the next) explores every ordering without
+building them all at once.
+
+**Say this out loud:** "I build one permutation at a time with a `boolean[] used` and a deque for
+the path. At each level I try every unused index, mark it, recurse, then undo the mark and the
+path entry. That undo is what keeps sibling branches independent. There are `n!` leaves and `n`
+steps per branch: O(n·n!) time, O(n) recursion/path space besides the output."
 
 ```java
 public static List<int[]> permutations(int[] nums) {
@@ -717,15 +820,15 @@ private static void backtrack(int[] nums, boolean[] used,
 
 **Complexity.** O(n·n!) time, O(n) auxiliary space plus O(n·n!) output.
 
-**Trap.** Forgetting `used[i] = false` after recursion means the second branch cannot reuse an
-index that the first branch used — the result silently shrinks. Adding `path` itself to the
-result is equally bad: the deque keeps mutating, so every stored "answer" ends up identical.
-Snapshot with `toArray()`.
+**Trap.** Forgetting `used[i] = false` means later branches cannot take an index an earlier
+branch used, so the result silently shrinks. Adding `path` itself to the result is just as bad:
+the deque keeps changing, so every stored "answer" ends up the same. Take a snapshot with
+`toArray()`.
 
-**Follow-up.** "Now the input may contain duplicates and results must be unique." Sort first,
-then skip index `i` when `i > 0 && nums[i] == nums[i - 1] && !used[i - 1]`. That rule keeps
-one representative of each equal-value group at each depth. Say the time bound still scales
-with the number of *unique* leaves, not raw `n!`.
+**Follow-up.** "Now the input may contain duplicates and results must be unique." Sort first.
+Then skip index `i` when `i > 0 && nums[i] == nums[i - 1] && !used[i - 1]`. That keeps one
+representative of each equal-value group at each level. Say the time bound now scales with the
+number of *unique* leaves, not raw `n!`.
 
 ---
 
@@ -737,11 +840,18 @@ with the number of *unique* leaves, not raw `n!`.
 words that start with a given prefix, in lexicographic order. **Constraints:**
 `0 <= word.length() <= 100`; up to 10⁴ words; `limit <= 0` returns an empty list.
 
-**Say this out loud:** "A trie makes the prefix walk O(P) instead of scanning all words. Each
-node holds a sorted map of children and a terminal flag. From the prefix node I DFS the subtree,
-stopping as soon as `limit` results are collected. Insert is O(L), suggest is O(P + visited
-subtree), and space is the number of stored characters. A `TreeMap` gives deterministic
-lexicographic order without sorting at query time."
+**In short:** Walk down a letter tree to the prefix, then collect words from that branch until
+you reach the limit.
+
+Think of a family tree made of letters. Follow the spelling of the prefix, then list the names
+under that branch. A trie (a tree of letters where each path spells a word or prefix) makes that
+walk fast, and a depth-first walk collects the suggestions.
+
+**Say this out loud:** "A trie makes the prefix walk O(P) instead of scanning every word. Each
+node keeps a sorted map of children and a flag for 'a word ends here'. From the prefix node I
+walk the subtree and stop as soon as I have `limit` results. Insert is O(L), suggest is O(P +
+visited subtree), and space is the number of stored characters. A `TreeMap` keeps the order
+alphabetical without sorting at query time."
 
 ```java
 public final class Autocomplete {
@@ -790,34 +900,34 @@ public final class Autocomplete {
 **Complexity.** O(L) insert; O(P + V) suggest where `V` is the visited subtree, capped by
 `limit`; O(total stored characters) space.
 
-**Trap.** Forgetting the `terminal` check at the prefix node means a word that is a prefix of
-another word is never suggested. Forgetting `word.setLength(...)` after the recursive call
-corrupts every later suggestion by leaving stale characters on the builder. And without the
-`limit` guard, a one-character prefix over a million words returns the entire dictionary.
+**Trap.** Forgetting the `terminal` check means a word that is a prefix of another word never
+gets suggested. Forgetting `word.setLength(...)` after the recursive call leaves stale letters on
+the builder and corrupts later suggestions. Without the `limit` guard, a one-letter prefix over a
+million words returns the whole dictionary.
 
-**Follow-up.** "Ten million words, memory constrained." A trie of `Node` objects has huge
-per-node overhead; switch to a compressed trie (radix tree) or a sorted word list with binary
-search over the prefix range. Then say which operation you are willing to slow down — that is
-the trade-off the interviewer wants to hear.
+**Follow-up.** "Ten million words, memory constrained." A trie of `Node` objects carries a lot of
+per-node overhead. Switch to a compressed trie (radix tree), or keep a sorted word list and
+binary search to the prefix range. Then say which operation you are willing to slow down. That
+is the trade-off the interviewer wants to hear.
 
 ---
 
 ## 13. Company-flavoured framing (29 Nov 2026)
 
-These are **recurring interview patterns reported in current guides**, not verified
-transcripts of any single company. Treat them as practice themes. Product-service rounds
-commonly probe **arrays and strings** (windows, maps, sorting); fintech rounds lean on **trees
-and graphs** for hierarchical or dependency data plus correctness under cycles; enterprise
-service rounds more often reach for **dynamic programming** and careful boundary reasoning.
-The same problem can appear in any of them — what changes is the framing and how strictly the
-interviewer asks about scale and mutation.
+These are **recurring interview patterns reported in current guides**, not verified transcripts
+of any single company. Treat them as practice themes. Product-service rounds often probe
+**arrays and strings** — windows, maps, sorting. Fintech rounds lean on **trees and graphs** for
+hierarchies and dependencies, plus correctness when cycles appear. Enterprise service rounds
+reach for **dynamic programming** and careful boundary reasoning. The same problem can appear
+in any of them. What changes is the framing and how strictly the interviewer asks about scale
+and mutation.
 
 - [DataCamp — Java interview questions](https://www.datacamp.com/blog/java-interview-questions). Broad question inventory; used as a coverage checklist for fundamental Java topics, not for coding solutions.
 - [JavaMakeUse — 50 most asked Java interview questions (2026)](https://javamakeuse.com/2026/10/50-most-asked-java-interview-questions.html). Frequency signal for collection, JVM, and concurrency themes that surround a coding round; no content copied.
 - [GeeksforGeeks — DSA](https://www.geeksforgeeks.org/dsa/). Pattern coverage reference for arrays, trees, graphs, DP, heaps, and backtracking; all solutions and talk-tracks in this module are original.
 
 Do not memorise "company X asks problem Y". Memorise the left column of the pattern table and
-the failure mode of each pattern; that transfers to prompts you have never seen.
+the failure mode of each pattern. Those transfer to prompts you have never seen.
 
 ---
 

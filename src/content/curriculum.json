@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:05:29.688198+00:00",
+  "generated_at": "2026-11-29T15:46:12.262023+00:00",
   "tracks": [
     {
       "id": "ai",
@@ -399,8 +399,9 @@
             "microservices",
             "scenarios"
           ],
-          "word_count": 4782,
+          "word_count": 5363,
           "headings": [
+            "Plain-English glossary",
             "How this list was assembled (29 Nov 2026)",
             "1. How to answer in a senior interview",
             "2. Core Spring Boot and application model",
@@ -430,9 +431,10 @@
             "coding",
             "complexity"
           ],
-          "word_count": 7042,
+          "word_count": 8293,
           "headings": [
             "1. What a backend programming round actually tests",
+            "Plain-English glossary",
             "2. A repeatable talk-track for coding problems",
             "3. Pattern → complexity → production failure mode",
             "4. Problems",
@@ -706,8 +708,9 @@
             "cte",
             "patterns"
           ],
-          "word_count": 8078,
+          "word_count": 8727,
           "headings": [
+            "Plain-English glossary",
             "1. How to run a SQL programming round",
             "2. The shared sample schema",
             "3. Top-N per group (Problems 1–2)",
@@ -1490,8 +1493,9 @@
             "concurrency",
             "scenarios"
           ],
-          "word_count": 6132,
+          "word_count": 7307,
           "headings": [
+            "Plain-English glossary",
             "1. What changed by 2026",
             "2. Language and data-structure questions (Q1–Q8)",
             "3. Concurrency questions (Q9–Q14)",
@@ -1523,8 +1527,9 @@
             "complexity",
             "patterns"
           ],
-          "word_count": 6827,
+          "word_count": 7934,
           "headings": [
+            "Plain-English glossary",
             "1. How to run a programming round",
             "2. Pattern selection and scale limits",
             "3. Two pointers and sliding window",
